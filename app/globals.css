@@ -209,6 +209,9 @@ html::-webkit-scrollbar { display: none; }
   .activityCalendar { --cell-min: 12px; --cell-height: 12px; --cell-gap: 3px; }
 }
 
+.randomQuote { max-width: 30rem; margin: 64px auto 0; text-align: center; }
+.randomQuote blockquote { margin: 0; font: 700 clamp(28px, 5vw, 36px)/1.15 "Tangerine", cursive; text-wrap: balance; }
+.randomQuote figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
 .pixelEarth { position: relative; margin: 48px 0 0; overflow: hidden; }
 .pixelEarth canvas { display: block; width: 100%; height: auto; }
 :root[data-theme="light"] .pixelEarth canvas { filter: invert(1); }

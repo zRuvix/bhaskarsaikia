@@ -3,7 +3,7 @@ const listenUrl = "https://listen.lat";
 export const siteConfig = {
   myInfo: {
     name: "Bhaskar",
-    role: "Designer & developer",
+    role: "Thinker & Executer",
     bio: "I build interfaces and explore the space between typography, code, and motion.",
     avatar: "/bhaskar-avatar.webp",
   },
@@ -18,6 +18,12 @@ export const siteConfig = {
   github: {
     username: "zRuvix",
     heading: "github activity.",
+  },
+
+  quotes: {
+    endpoint: "https://dummyjson.com/quotes/random/10",
+    maxLength: 80,
+    fallback: { quote: "Well done is better than well said.", author: "Benjamin Franklin" },
   },
 
   projects: [

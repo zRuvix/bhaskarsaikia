@@ -1,4 +1,5 @@
 import { PixelEarth } from "../components/pixel-earth";
+import { RandomQuote } from "../components/random-quote";
 import { GithubActivity } from "../components/github-activity";
 import { ListeningStatus } from "../components/listening-status";
 import { Preloader } from "../components/preloader";
@@ -13,6 +14,7 @@ export default function Home() {
         <ListeningStatus />
         <Projects />
         <GithubActivity />
+        <RandomQuote />
         <PixelEarth />
       </main>
     </Preloader>
