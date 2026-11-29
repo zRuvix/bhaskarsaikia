@@ -1,12 +1,13 @@
+import { ProfileMark } from "./preloader";
 import { ThemeToggle } from "./theme-toggle";
 
 export function Profile() {
   return (
     <>
       <header>
-        <div className="monogram" aria-hidden="true">a.</div>
+        <ProfileMark />
         <div className="identity">
-          <h1>Arex</h1>
+          <h1><ProfileMark name /></h1>
           <p>Designer &amp; developer</p>
         </div>
         <ThemeToggle />

@@ -9,7 +9,8 @@ type Props = ComponentProps<"button"> & {
 export function IconButton({ icon: Icon, ...props }: Props) {
   return (
     <button type="button" {...props}>
-      <Icon size={20} color="currentColor" variant="soft" trigger="none" hover={false} />
+      <Icon size={20} color="currentColor" variant="soft" trigger="parent" />
     </button>
   );
 }
+
