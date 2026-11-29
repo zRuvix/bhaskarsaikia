@@ -42,6 +42,47 @@ h1 { font-size: 26px; line-height: 1.2; letter-spacing: -.04em; }
   .profileAvatar { corner-shape: squircle; border-radius: 34px; }
 }
 .bio { margin-top: 24px; }
+.listeningCard {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 20px);
+}
+.trackCoverLink { display: block; flex: none; border-radius: 12px; }
+.trackCoverLink:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.trackCover {
+  display: block;
+  width: clamp(60px, 17vw, 84px);
+  height: auto;
+  aspect-ratio: 1;
+  flex: none;
+  object-fit: cover;
+  filter: grayscale(1);
+  border-radius: 12px;
+}
+.trackCover.fallback { object-fit: contain; padding: 12px; }
+@supports (corner-shape: squircle) {
+  .trackCover { corner-shape: squircle; }
+}
+.trackDetails { flex: 1; min-width: 0; text-align: center; overflow-wrap: anywhere; }
+.trackStatus, .trackTimes { font: 12px "Istok Web", sans-serif; color: var(--muted); }
+.trackStatus { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.listeningCard > .trackStatus { flex: 1; }
+.trackStatus svg, .trackDetails a svg { flex: none; color: var(--icon-muted); filter: grayscale(1); }
+.trackDetails h3 { margin: 4px 0 1px; font-size: 18px; line-height: 1.25; letter-spacing: -.02em; }
+.trackDetails a svg { display: inline-block; margin-inline-start: 4px; vertical-align: baseline; }
+.trackDetails a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.trackDetails a:hover { text-decoration-color: currentColor; }
+.trackArtist { color: var(--muted); font-size: 14px; }
+.trackTimeline { max-width: 336px; margin: 10px auto 0; }
+.trackTimeline progress {
+  display: block; width: 100%; height: 3px; border: 0; overflow: hidden;
+  appearance: none; border-radius: 4px; background: var(--line); color: var(--text);
+}
+.trackTimeline progress::-webkit-progress-bar { background: var(--line); }
+.trackTimeline progress::-webkit-progress-value { background: var(--text); }
+.trackTimeline progress::-moz-progress-bar { background: var(--text); }
+.trackTimes { display: flex; justify-content: space-between; margin-top: 4px; font-variant-numeric: tabular-nums; }
 section { margin-top: 54px; }
 .sectionHeading, .projectHeading { justify-content: space-between; }
 .sectionHeading { margin-bottom: 10px; }
@@ -65,6 +106,10 @@ button:active svg { transform: translateY(2px) scale(.92); transition-duration: 
 button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; border-radius: 10px; }
 article { padding: 18px 0; border-bottom: 1px solid var(--line); }
 h3 { font-size: 17px; line-height: 1.4; }
+.projectLink { display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; }
+.projectLink:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
+.projectLogo { width: 24px; height: 24px; flex: none; object-fit: contain; filter: grayscale(1); }
+.projectLink svg { flex: none; color: var(--icon-muted); }
 .projectHeading span { font: 13px "Istok Web", sans-serif; }
 article p { margin-top: 5px; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
@@ -81,9 +126,9 @@ article p { margin-top: 5px; }
 
 .introLocked, .introLocked body { overflow: hidden; }
 html { scrollbar-gutter: stable; }
-.introCurtain, .introGreeting, .introIdentity { position: fixed; inset: 0; }
+.introCurtain, .introGreeting { position: fixed; inset: 0; }
 .introCurtain { z-index: 30; background: var(--bg); touch-action: none; }
-.introGreeting, .introIdentity {
+.introGreeting {
   z-index: 40;
   display: flex;
   align-items: center;
@@ -92,13 +137,17 @@ html { scrollbar-gutter: stable; }
 }
 .introGreeting { gap: 6px; font-size: 24px; font-weight: 600; line-height: 1.35; }
 .introGreeting::before { content: ""; width: 6px; height: 6px; background: currentColor; }
-.introIdentity { flex-direction: column; gap: 12px; }
-.introIdentity .profileAvatar { width: 44px; height: 44px; }
-.introIdentity .profileWord { font-size: 36px; line-height: 1; font-weight: 700; letter-spacing: -.04em; }
 .profileWord { display: inline-block; }
-[data-intro-phase="flight"] header > .profileAvatar,
-[data-intro-phase="flight"] h1 { position: relative; z-index: 40; }
-
+:is([data-intro-phase="identity"], [data-intro-phase="flight"]) header {
+  position: relative;
+  z-index: 40;
+}
+:is([data-intro-phase="identity"], [data-intro-phase="flight"]) header :is(.identity p, button) {
+  visibility: hidden;
+}
+[data-intro-phase="identity"] header {
+  transform: translate(var(--travel-x, 0px), var(--travel-y, 0px));
+}
 @media (prefers-reduced-motion: no-preference) {
   [data-transition="theme"]::view-transition-old(root),
   [data-transition="theme"]::view-transition-new(root) {
@@ -112,8 +161,7 @@ html { scrollbar-gutter: stable; }
     z-index: 1;
     animation: light-aperture 480ms cubic-bezier(.4, 0, .25, 1) reverse both;
   }
-  [data-transition="layout"] [data-project="letterform"] { view-transition-name: letterform; }
-  [data-transition="layout"] [data-project="knot"] { view-transition-name: knot; }
+  [data-transition="layout"] .projects article { view-transition-name: var(--project-transition); }
   [data-transition="layout"]::view-transition-group(*) {
     animation-duration: 340ms;
     animation-timing-function: cubic-bezier(.2,.75,.25,1);

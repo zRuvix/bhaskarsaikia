@@ -1,0 +1,94 @@
+const listenUrl = "https://listen.lat";
+
+export const siteConfig = {
+  myInfo: {
+    name: "Bhaskar",
+    role: "Designer & developer",
+    bio: "I build interfaces and explore the space between typography, code, and motion.",
+    avatar: "/bhaskar-avatar.webp",
+  },
+
+  listening: {
+    url: listenUrl,
+    heading: "listening.",
+    username: "xr.e.z",
+    websocketOrigin: "wss://beta.decord.tech",
+  },
+
+  projects: [
+    {
+      id: "imaginry",
+      logo: "/logos/imaginry.svg",
+      title: "Imaginry",
+      url: "https://imaginry.tech",
+      medium: "Graphics tool",
+      description: "Layer shaders to make abstract backgrounds, then export a still image, a video loop, or an embed.",
+    },
+    {
+      id: "what-did-you-make",
+      logo: "/logos/what-did-you-make.svg",
+      title: "What Did You Make?",
+      url: "https://whatdidyoumake.com",
+      medium: "Product discovery",
+      description: "A public board where makers share their products and visitors vote for their favorites.",
+    },
+    {
+      id: "listen",
+      logo: "/logos/listen.svg",
+      title: "listen.lat",
+      url: listenUrl,
+      medium: "Music",
+      description: "Search for music and play it for free, or open a room to listen with friends.",
+    },
+    {
+      id: "motions",
+      logo: "/logos/motions.svg",
+      title: "Motions.top",
+      url: "https://motions.top",
+      medium: "Design library",
+      description: "Browse design styles for inspiration or bring one into your AI coding agent through MCP.",
+    },
+  ],
+
+  projectSection: {
+    heading: "projects.",
+    defaultView: "list" satisfies "list" | "grid",
+  },
+
+  site: {
+    language: "en",
+    titleSuffix: "Design & development",
+    description: "Selected design and development projects in graphics, product discovery, music, and web design.",
+  },
+
+  theme: {
+    initial: "dark" satisfies "dark" | "light",
+    storageKey: "arex-theme",
+  },
+
+  icons: {
+    size: 20,
+    variant: "soft",
+    color: "currentColor",
+  },
+
+  intro: {
+    greetings: [
+      { lang: "en", text: "Hello" },
+      { lang: "fr", text: "Bonjour" },
+      { lang: "hi", text: "स्वागत है" },
+      { lang: "hi", text: "नमस्कार" },
+      { lang: "it", text: "Ciao" },
+      { lang: "pt", text: "Olá" },
+      { lang: "ja", text: "こんにちは" },
+      { lang: "sv", text: "Hallå" },
+      { lang: "de", text: "Guten Tag" },
+    ],
+    greetingMs: 180,
+    identityHoldMs: 600,
+    flightMs: 720,
+    holdAfterFlightMs: 60,
+    curtainMs: 280,
+    preloadTimeoutMs: 10000,
+  },
+} as const;

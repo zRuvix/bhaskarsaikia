@@ -1,4 +1,5 @@
 "use client";
+import { siteConfig } from "../config";
 
 import { Appearance } from "kubai-icons-react";
 import { useEffect, useState, type MouseEvent } from "react";
@@ -25,7 +26,7 @@ export function ThemeToggle() {
       const next = root.dataset.theme === "light" ? "dark" : "light";
       root.dataset.theme = next;
       setLight(next === "light");
-      try { localStorage.setItem("arex-theme", next); } catch {}
+      try { localStorage.setItem(siteConfig.theme.storageKey, next); } catch {}
     });
   }
 

@@ -1,0 +1,145 @@
+"use client";
+
+import { ArrowUpRight, Headphones, Pause } from "kubai-icons-react";
+import { useEffect, useState } from "react";
+import { siteConfig } from "../config";
+
+type Track = {
+  title: string;
+  artist: string;
+  playing: boolean;
+  artwork: string | null;
+  spotifyUrl: string | null;
+  duration: number;
+  position: number;
+  receivedAt: number;
+  inRoom: boolean;
+};
+
+function timeLabel(ms: number) {
+  const seconds = Math.floor(ms / 1000);
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
+function ListeningPhoto({ artwork, avatar, title }: { artwork?: string | null; avatar: string | null; title?: string }) {
+  const [failed, setFailed] = useState<string[]>([]);
+  const photo = [artwork, avatar].find(url => url && !failed.includes(url));
+  return (
+    <a className="trackCoverLink" href={siteConfig.listening.url} aria-label="Open listen.lat">
+      <img className={photo ? "trackCover" : "trackCover fallback"} width={84} height={84}
+        src={photo || "/logos/listen.svg"} referrerPolicy="no-referrer"
+        alt={photo && photo === artwork ? `Cover art for ${title}` : ""}
+        onError={photo ? () => setFailed(previous => [...previous, photo]) : undefined} />
+    </a>
+  );
+}
+
+function TrackCard({ track, avatar }: { track: Track; avatar: string | null }) {
+  const [now, setNow] = useState(track.receivedAt);
+
+  useEffect(() => {
+    if (!track.playing || !track.duration) return;
+    const tick = () => setNow(performance.now());
+    tick();
+    const timer = window.setInterval(tick, 500);
+    return () => clearInterval(timer);
+  }, [track]);
+
+  const StatusIcon = track.playing ? Headphones : Pause;
+  const elapsed = track.playing ? Math.max(0, now - track.receivedAt) : 0;
+  const position = Math.min(track.duration, track.position + elapsed);
+  return (
+    <div className="listeningCard">
+      <ListeningPhoto key={track.artwork} artwork={track.artwork} avatar={avatar} title={track.title} />
+      <div className="trackDetails">
+        <div className="trackStatus">
+          <StatusIcon {...siteConfig.icons} size={16} />
+          <span>{track.playing ? "Playing" : "Paused"} on listen.lat{track.inRoom && " · In a room"}</span>
+        </div>
+        <h3>{track.spotifyUrl ? <a href={track.spotifyUrl} data-kubai-trigger="">
+          {track.title}<ArrowUpRight {...siteConfig.icons} size={14} trigger="parent" />
+        </a> : track.title}</h3>
+        <p className="trackArtist">{track.artist}</p>
+        {track.duration > 0 && <div className="trackTimeline">
+          <progress aria-label="Track position" aria-valuetext={`${timeLabel(position)} of ${timeLabel(track.duration)}`}
+            value={position} max={track.duration} />
+          <div className="trackTimes"><span>{timeLabel(position)}</span><span>{timeLabel(track.duration)}</span></div>
+        </div>}
+      </div>
+    </div>
+  );
+}
+
+export function ListeningStatus() {
+  const [track, setTrack] = useState<Track | null>(null);
+  const [avatar, setAvatar] = useState<string | null>(null);
+  const [available, setAvailable] = useState(false);
+
+  useEffect(() => {
+    const { username, websocketOrigin } = siteConfig.listening;
+    let stopped = false;
+    let socket: WebSocket;
+    let retry: number;
+    let delay = 3000;
+
+    function connect() {
+      socket = new WebSocket(`${websocketOrigin}/api/public/users/${encodeURIComponent(username)}/ws`);
+      socket.onmessage = event => {
+        if (stopped) return;
+        let message;
+        try { message = JSON.parse(event.data); } catch { return; }
+        if (message?.type === "unavailable") {
+          stopped = true;
+          setAvailable(false);
+          socket.close();
+          return;
+        }
+        if (message?.type !== "now_playing") return;
+        const next = message.listening;
+        if (next !== null && !(typeof next?.title === "string" && typeof next.artist === "string" && typeof next.playing === "boolean")) return;
+        // Anchor the server's playback snapshot to a monotonic local clock.
+        setTrack(next && {
+          title: next.title,
+          artist: next.artist,
+          playing: next.playing,
+          artwork: typeof next.artwork_url === "string" && next.artwork_url.startsWith("https://") ? next.artwork_url : null,
+          spotifyUrl: typeof next.spotify_url === "string" && next.spotify_url.startsWith("https://open.spotify.com/track/") ? next.spotify_url : null,
+          duration: Number.isFinite(next.duration_ms) ? Math.max(0, next.duration_ms) : 0,
+          position: Number.isFinite(next.position_ms) ? Math.max(0, next.position_ms) : 0,
+          receivedAt: performance.now(),
+          inRoom: next.in_room === true,
+        });
+        const avatar = message.user?.avatar_url;
+        setAvatar(typeof avatar === "string" && avatar.startsWith("https://") ? avatar : null);
+        setAvailable(true);
+        delay = 3000;
+      };
+      socket.onclose = () => {
+        if (stopped) return;
+        setAvailable(false);
+        retry = window.setTimeout(connect, delay);
+        delay = Math.min(delay * 2, 30000);
+      };
+    }
+
+    connect();
+    return () => {
+      stopped = true;
+      clearTimeout(retry);
+      socket.close();
+    };
+  }, []);
+
+  if (!available) return null;
+  return (
+    <section aria-labelledby="listening">
+      <h2 id="listening">{siteConfig.listening.heading}</h2>
+      {track ? <TrackCard track={track} avatar={avatar} /> : (
+        <div className="listeningCard">
+          <ListeningPhoto avatar={avatar} />
+          <p className="trackStatus"><Headphones {...siteConfig.icons} size={16} />Not listening right now</p>
+        </div>
+      )}
+    </section>
+  );
+}
