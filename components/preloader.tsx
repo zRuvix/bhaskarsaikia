@@ -40,11 +40,51 @@ export function Preloader({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (phase !== "greetings") return;
     let cancelled = false;
-    const cycle = window.setInterval(() => setIndex(i => (i + 1) % greetings.length), intro.greetingMs);
-    let minimumTimer: number;
-    let capTimer: number;
-    const minimum = new Promise<void>(resolve => { minimumTimer = window.setTimeout(resolve, greetings.length * intro.greetingMs); });
-    const cap = new Promise<void>(resolve => { capTimer = window.setTimeout(resolve, intro.preloadTimeoutMs); });
+    const sound = new Audio("/key-tap.wav");
+    sound.volume = Math.min(1, siteConfig.sound.greetingVolume);
+    let assetsReady = false;
+    let step = 0;
+    let started = performance.now();
+    let timer: number;
+    let blocked = false;
+
+    function tick() {
+      if (blocked || document.hidden || !sound.volume) return;
+      sound.currentTime = 0;
+      void sound.play().catch(error => {
+        if (error.name === "NotAllowedError") blocked = true;
+      });
+    }
+    function unlock() {
+      if (!blocked) return;
+      blocked = false;
+      // A gesture unlocks playback for this greeting and subsequent ticks.
+      tick();
+    }
+    function schedule() {
+      const interval = Number.isFinite(sound.duration)
+        ? Math.ceil(sound.duration * 1000) + intro.greetingGapMs
+        : intro.greetingMs;
+      clearTimeout(timer);
+      timer = window.setTimeout(advance, Math.max(0, started + interval - performance.now()));
+    }
+    function advance() {
+      step++;
+      if (step >= greetings.length && assetsReady) {
+        setPhase("identity");
+        return;
+      }
+      started = performance.now();
+      setIndex(step % greetings.length);
+      tick();
+      schedule();
+    }
+    sound.addEventListener("loadedmetadata", schedule);
+    document.addEventListener("click", unlock);
+    document.addEventListener("keydown", unlock);
+    tick();
+    schedule();
+    const capTimer = window.setTimeout(() => { assetsReady = true; }, intro.preloadTimeoutMs);
     const portrait = new Image();
     portrait.src = myInfo.avatar;
     const assets = Promise.allSettled([
@@ -53,14 +93,17 @@ export function Preloader({ children }: { children: ReactNode }) {
       document.fonts.load('700 58px "Tangerine"'),
       document.fonts.load('400 13px "Istok Web"'),
     ]);
-    Promise.all([minimum, Promise.race([assets, cap])]).then(() => {
-      if (!cancelled) setPhase("identity");
+    assets.then(() => {
+      if (!cancelled) assetsReady = true;
     });
     return () => {
       cancelled = true;
-      clearInterval(cycle);
-      clearTimeout(minimumTimer);
+      clearTimeout(timer);
       clearTimeout(capTimer);
+      sound.removeEventListener("loadedmetadata", schedule);
+      document.removeEventListener("click", unlock);
+      document.removeEventListener("keydown", unlock);
+      sound.pause();
     };
   }, [phase]);
 

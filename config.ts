@@ -77,6 +77,11 @@ export const siteConfig = {
     description: "Explore Bhaskar’s design and development portfolio, featuring Imaginry, What Did You Make?, listen.lat, and Motions.top.",
   },
 
+  sound: {
+    clickVolume: 0.075,
+    greetingVolume: 0.055,
+  },
+
   theme: {
     initial: "dark" satisfies "dark" | "light",
     storageKey: "arex-theme",
@@ -101,6 +106,7 @@ export const siteConfig = {
       { lang: "de", text: "Guten Tag" },
     ],
     greetingMs: 180,
+    greetingGapMs: 135,
     identityHoldMs: 600,
     flightMs: 720,
     holdAfterFlightMs: 60,

@@ -1,5 +1,6 @@
 import { siteConfig } from "../config";
 import { TabTitle } from "../components/tab-title";
+import { ClickSound } from "../components/click-sound";
 import type { Metadata } from "next";
 import "@fontsource/nunito/latin-400.css";
 import "@fontsource/istok-web/latin-400.css";
@@ -28,6 +29,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html lang={siteConfig.site.language} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: initializeAppearance }} /></head>
       <body>
+        <ClickSound volume={siteConfig.sound.clickVolume} />
         <TabTitle awayTitle={siteConfig.site.awayTitle} />
         <noscript><style>{".introCurtain{display:none}"}</style></noscript>
         {children}
