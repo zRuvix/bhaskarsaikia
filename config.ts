@@ -15,6 +15,11 @@ export const siteConfig = {
     websocketOrigin: "wss://beta.decord.tech",
   },
 
+  github: {
+    username: "zRuvix",
+    heading: "github activity.",
+  },
+
   projects: [
     {
       id: "imaginry",

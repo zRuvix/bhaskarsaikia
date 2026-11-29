@@ -1,3 +1,5 @@
+import { PixelEarth } from "../components/pixel-earth";
+import { GithubActivity } from "../components/github-activity";
 import { ListeningStatus } from "../components/listening-status";
 import { Preloader } from "../components/preloader";
 import { Profile } from "../components/profile";
@@ -10,6 +12,8 @@ export default function Home() {
         <Profile />
         <ListeningStatus />
         <Projects />
+        <GithubActivity />
+        <PixelEarth />
       </main>
     </Preloader>
   );

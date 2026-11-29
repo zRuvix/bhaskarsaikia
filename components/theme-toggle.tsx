@@ -1,7 +1,7 @@
 "use client";
 import { siteConfig } from "../config";
 
-import { Appearance } from "kubai-icons-react";
+import { Moon, Sun } from "kubai-icons-react";
 import { useEffect, useState, type MouseEvent } from "react";
 import { IconButton } from "./icon-button";
 import { transitionView } from "./transition-view";
@@ -30,5 +30,5 @@ export function ThemeToggle() {
     });
   }
 
-  return <IconButton icon={Appearance} onClick={toggle} aria-label={light ? "Switch to dark theme" : "Switch to light theme"} />;
+  return <IconButton icon={light ? Moon : Sun} onClick={toggle} aria-label={light ? "Switch to dark theme" : "Switch to light theme"} />;
 }

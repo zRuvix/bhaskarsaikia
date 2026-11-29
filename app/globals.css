@@ -23,7 +23,7 @@ body {
   color: var(--text);
   font: 16px/1.6 "Nunito", sans-serif;
 }
-main { max-width: 676px; margin: auto; padding: clamp(48px, 10vh, 90px) 24px; }
+main { max-width: 676px; margin: auto; padding: clamp(48px, 10vh, 90px) 24px 0; }
 header, .sectionHeading, .projectHeading { display: flex; align-items: center; gap: 16px; }
 .identity { flex: 1; }
 h1, h2, h3, p { margin: 0; }
@@ -57,7 +57,6 @@ h1 { font-size: 26px; line-height: 1.2; letter-spacing: -.04em; }
   aspect-ratio: 1;
   flex: none;
   object-fit: cover;
-  filter: grayscale(1);
   border-radius: 12px;
 }
 .trackCover.fallback { object-fit: contain; padding: 12px; }
@@ -109,6 +108,10 @@ h3 { font-size: 17px; line-height: 1.4; }
 .projectLink { display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; }
 .projectLink:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
 .projectLogo { width: 24px; height: 24px; flex: none; object-fit: contain; filter: grayscale(1); }
+.projects article:is(:hover, :focus-within) .projectLogo { filter: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .projectLogo { transition: filter 160ms ease-out; }
+}
 .projectLink svg { flex: none; color: var(--icon-muted); }
 .projectHeading span { font: 13px "Istok Web", sans-serif; }
 article p { margin-top: 5px; }
@@ -125,7 +128,8 @@ article p { margin-top: 5px; }
 
 
 .introLocked, .introLocked body { overflow: hidden; }
-html { scrollbar-gutter: stable; }
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
 .introCurtain, .introGreeting { position: fixed; inset: 0; }
 .introCurtain { z-index: 30; background: var(--bg); touch-action: none; }
 .introGreeting {
@@ -171,3 +175,41 @@ html { scrollbar-gutter: stable; }
   from { clip-path: circle(0 at var(--switch-origin)); }
   to { clip-path: circle(var(--switch-radius) at var(--switch-origin)); }
 }
+
+.githubProfile { color: var(--muted); font: 14px "Istok Web", sans-serif; text-underline-offset: 3px; }
+.activityCalendar { --cell-min: 9px; --cell-height: 10px; --cell-gap: 2px; }
+.activitySummary { color: var(--muted); font-size: 14px; }
+.activitySummary strong { color: var(--text); }
+.calendarLayout { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; margin: 18px 0 12px; }
+.calendarWeekdays, .calendarGrid {
+  display: grid;
+  grid-template-rows: 16px repeat(7, var(--cell-height));
+  gap: var(--cell-gap);
+}
+.calendarWeekdays span, .calendarGrid small {
+  align-self: center; font: 10px/1 "Istok Web", sans-serif; color: var(--muted);
+}
+.calendarViewport { overflow-x: auto; scrollbar-width: none; }
+.calendarViewport::-webkit-scrollbar { display: none; }
+.activityDay {
+  width: 100%; max-width: var(--cell-height); height: 100%; border-radius: 3px;
+  background: var(--line);
+}
+@supports (corner-shape: squircle) {
+  .activityDay { corner-shape: squircle; border-radius: 4px; }
+}
+.activityDay[data-level="1"] { background: color-mix(in srgb, var(--line), var(--text) 25%); }
+.activityDay[data-level="2"] { background: color-mix(in srgb, var(--line), var(--text) 50%); }
+.activityDay[data-level="3"] { background: color-mix(in srgb, var(--line), var(--text) 75%); }
+.activityDay[data-level="4"] { background: var(--text); }
+.activityDay:is([aria-pressed="true"], :focus-visible) { outline: 1px solid var(--text); outline-offset: -1px; }
+.activityReadout { display: flex; gap: 8px; align-items: baseline; font: 13px "Istok Web", sans-serif; color: var(--muted); }
+.activityReadout span::before { content: "·"; margin-right: 8px; }
+@media (max-width: 620px) {
+  .activityCalendar { --cell-min: 12px; --cell-height: 12px; --cell-gap: 3px; }
+}
+
+.pixelEarth { position: relative; margin: 48px 0 0; overflow: hidden; }
+.pixelEarth canvas { display: block; width: 100%; height: auto; }
+:root[data-theme="light"] .pixelEarth canvas { filter: invert(1); }
+.pixelEarth button { position: absolute; top: 0; right: 0; }
