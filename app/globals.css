@@ -109,10 +109,55 @@ h3 { font-size: 17px; line-height: 1.4; }
 .projectLink:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
 .projectLogo { width: 24px; height: 24px; flex: none; object-fit: contain; filter: grayscale(1); }
 .projects article:is(:hover, :focus-within) .projectLogo { filter: none; }
+.projects article { position: relative; }
+.projectCallout {
+  position: absolute;
+  z-index: 2;
+  right: 100%;
+  bottom: calc(100% - 32px);
+  width: 180px;
+  pointer-events: none;
+  visibility: var(--callout-visibility, hidden);
+  color: var(--text);
+}
+.projectCallout svg { display: block; width: 90%; margin-left: auto; }
+.projectPreview {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: 264px;
+  max-width: var(--preview-width, 264px);
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.projects article:has(.projectLink:focus-visible) { --callout-visibility: visible; --callout-opacity: 1; --arrow-offset: 0; --head-delay: 380ms; }
+@media (hover: hover) {
+  .projects article:hover { --callout-visibility: visible; --callout-opacity: 1; --arrow-offset: 0; --head-delay: 380ms; }
+}
+@media (max-width: 999px) {
+  .projectCallout { left: 0; right: auto; bottom: calc(100% - 12px); width: min(100%, 124px); }
+  .projectCallout svg { margin-left: 0; transform: scaleX(-1); }
+  .grid article { --preview-width: 100%; }
+  .grid .projectCallout { width: min(100%, 160px); }
+}
 @media (prefers-reduced-motion: no-preference) {
+  .projectCallout {
+    opacity: var(--callout-opacity, 0);
+    transition: opacity 160ms ease-out, visibility 160ms;
+  }
+  .projectCallout path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: var(--arrow-offset, 1);
+    transition: stroke-dashoffset 520ms cubic-bezier(.35, .05, .25, 1);
+  }
+  .projectCallout path + path {
+    transition-duration: 170ms;
+    transition-delay: var(--head-delay, 0ms);
+  }
   .projectLogo { transition: filter 160ms ease-out; }
 }
-.projectLink svg { flex: none; color: var(--icon-muted); }
 .projectHeading span { font: 13px "Istok Web", sans-serif; }
 article p { margin-top: 5px; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }

@@ -1,13 +1,20 @@
 import { siteConfig } from "../config";
+import { TabTitle } from "../components/tab-title";
 import type { Metadata } from "next";
 import "@fontsource/nunito/latin-400.css";
 import "@fontsource/istok-web/latin-400.css";
 import "@fontsource/tangerine/latin-700.css";
 import "./globals.css";
 
+const deploymentHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const siteUrl = process.env.SITE_URL || (deploymentHost && `https://${deploymentHost}`);
+
 export const metadata: Metadata = {
+  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+  alternates: siteUrl ? { canonical: "/" } : undefined,
   title: `${siteConfig.myInfo.name} — ${siteConfig.site.titleSuffix}`,
   description: siteConfig.site.description,
+  authors: [{ name: siteConfig.myInfo.name }],
 };
 
 const initializeAppearance = `
@@ -21,6 +28,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html lang={siteConfig.site.language} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: initializeAppearance }} /></head>
       <body>
+        <TabTitle awayTitle={siteConfig.site.awayTitle} />
         <noscript><style>{".introCurtain{display:none}"}</style></noscript>
         {children}
       </body>

@@ -22,13 +22,14 @@ export const siteConfig = {
 
   quotes: {
     endpoint: "https://dummyjson.com/quotes/random/10",
-    maxLength: 80,
+    maxLength: 45,
     fallback: { quote: "Well done is better than well said.", author: "Benjamin Franklin" },
   },
 
   projects: [
     {
       id: "imaginry",
+      preview: "/previews/imaginry.webp",
       logo: "/logos/imaginry.svg",
       title: "Imaginry",
       url: "https://imaginry.tech",
@@ -37,6 +38,7 @@ export const siteConfig = {
     },
     {
       id: "what-did-you-make",
+      preview: "/previews/what-did-you-make.webp",
       logo: "/logos/what-did-you-make.svg",
       title: "What Did You Make?",
       url: "https://whatdidyoumake.com",
@@ -45,6 +47,7 @@ export const siteConfig = {
     },
     {
       id: "listen",
+      preview: "/previews/listen.webp",
       logo: "/logos/listen.svg",
       title: "listen.lat",
       url: listenUrl,
@@ -53,6 +56,7 @@ export const siteConfig = {
     },
     {
       id: "motions",
+      preview: "/previews/motions.webp",
       logo: "/logos/motions.svg",
       title: "Motions.top",
       url: "https://motions.top",
@@ -69,7 +73,8 @@ export const siteConfig = {
   site: {
     language: "en",
     titleSuffix: "Design & development",
-    description: "Selected design and development projects in graphics, product discovery, music, and web design.",
+    awayTitle: "Come back 👋",
+    description: "Explore Bhaskar’s design and development portfolio, featuring Imaginry, What Did You Make?, listen.lat, and Motions.top.",
   },
 
   theme: {
