@@ -212,4 +212,3 @@ html::-webkit-scrollbar { display: none; }
 .pixelEarth { position: relative; margin: 48px 0 0; overflow: hidden; }
 .pixelEarth canvas { display: block; width: 100%; height: auto; }
 :root[data-theme="light"] .pixelEarth canvas { filter: invert(1); }
-.pixelEarth button { position: absolute; top: 0; right: 0; }

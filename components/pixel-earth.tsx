@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "kubai-icons-react";
-import { IconButton } from "./icon-button";
+import { useEffect, useRef } from "react";
 
 // Equirectangular surface shaded from Natural Earth's public-domain land outlines.
 const columns = 176;
@@ -11,9 +9,6 @@ const pitch = 6;
 
 export function PixelEarth() {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const syncPlayback = useRef<(() => void) | null>(null);
-  const playing = useRef(false);
-  const [paused, setPaused] = useState(true);
 
   useEffect(() => {
     const surface = canvas.current;
@@ -75,12 +70,14 @@ export function PixelEarth() {
       ctx.globalCompositeOperation = "source-over";
     }
 
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
     function sync() {
       clearInterval(timer);
       if (!visible || !texture || document.hidden) return;
       draw();
       last = performance.now();
-      if (playing.current) timer = window.setInterval(() => {
+      if (motion.matches) return;
+      timer = window.setInterval(() => {
         const now = performance.now();
         angle = (angle + (now - last) / 180000) % 1;
         last = now;
@@ -88,19 +85,10 @@ export function PixelEarth() {
       }, 65);
     }
 
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    function preference() {
-      playing.current = !motion.matches;
-      setPaused(!playing.current);
-      sync();
-    }
-    preference();
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
     observer.observe(surface);
-    motion.addEventListener("change", preference);
+    motion.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
-
-    syncPlayback.current = sync;
 
     const img = new Image();
     img.onload = () => {
@@ -117,20 +105,13 @@ export function PixelEarth() {
       img.onload = null;
       clearInterval(timer);
       observer.disconnect();
-      motion.removeEventListener("change", preference);
+      motion.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
-      syncPlayback.current = null;
     };
   }, []);
 
   return <figure className="pixelEarth">
     <canvas ref={canvas} width={columns * pitch} height={rows * pitch} role="img"
       aria-label="Earth’s curved horizon seen from orbit, drawn in monochrome pixels." />
-    <IconButton icon={paused ? Play : Pause} aria-label={paused ? "Play Earth rotation" : "Pause Earth rotation"}
-      onClick={() => {
-        playing.current = !playing.current;
-        setPaused(!playing.current);
-        syncPlayback.current?.();
-      }} />
   </figure>;
 }
