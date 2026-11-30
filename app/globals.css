@@ -26,6 +26,8 @@ body {
 main { max-width: 676px; margin: auto; padding: clamp(48px, 10vh, 90px) 24px 0; }
 header, .sectionHeading, .projectHeading { display: flex; align-items: center; gap: 16px; }
 .identity { flex: 1; }
+.visitorCount { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.visitorLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 h1, h2, h3, p { margin: 0; }
 h1 { font-size: 26px; line-height: 1.2; letter-spacing: -.04em; }
 .identity p, article p, .projectHeading span { color: var(--muted); }
@@ -194,10 +196,17 @@ html::-webkit-scrollbar { display: none; }
 :is([data-intro-phase="identity"], [data-intro-phase="flight"]) header :is(.identity p, button) {
   visibility: hidden;
 }
+[data-intro-phase="identity"] .identity p { position: absolute; }
 [data-intro-phase="identity"] header {
   transform: translate(var(--travel-x, 0px), var(--travel-y, 0px));
 }
 @media (prefers-reduced-motion: no-preference) {
+  [data-intro-phase="identity"] .profileAvatar img {
+    animation: intro-portrait 400ms cubic-bezier(.2,.75,.25,1) both;
+  }
+  [data-intro-phase="identity"] .profileWord {
+    animation: intro-name 360ms cubic-bezier(.2,.75,.25,1) 55ms both;
+  }
   [data-transition="theme"]::view-transition-old(root),
   [data-transition="theme"]::view-transition-new(root) {
     animation: none;
@@ -215,6 +224,14 @@ html::-webkit-scrollbar { display: none; }
     animation-duration: 340ms;
     animation-timing-function: cubic-bezier(.2,.75,.25,1);
   }
+}
+@keyframes intro-portrait {
+  from { opacity: 0; transform: scale(1.1); clip-path: inset(10% round 28%); }
+  to { opacity: 1; transform: scale(1); clip-path: inset(0 round 0%); }
+}
+@keyframes intro-name {
+  from { opacity: 0; clip-path: inset(0 100% 0 -3px); }
+  to { opacity: 1; clip-path: inset(0 -3px 0 -3px); }
 }
 @keyframes light-aperture {
   from { clip-path: circle(0 at var(--switch-origin)); }
@@ -257,6 +274,8 @@ html::-webkit-scrollbar { display: none; }
 .randomQuote { max-width: 30rem; margin: 64px auto 0; text-align: center; }
 .randomQuote blockquote { margin: 0; font: 700 clamp(28px, 5vw, 36px)/1.15 "Tangerine", cursive; text-wrap: balance; }
 .randomQuote figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
-.pixelEarth { position: relative; margin: 48px 0 0; overflow: hidden; }
+.portfolioFooter { display: grid; gap: 8px; margin-top: 48px; }
+.portfolioFooter .visitorCount { justify-self: center; }
+.pixelEarth { position: relative; margin: 0; overflow: hidden; }
 .pixelEarth canvas { display: block; width: 100%; height: auto; }
 :root[data-theme="light"] .pixelEarth canvas { filter: invert(1); }

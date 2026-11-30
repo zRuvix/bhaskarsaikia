@@ -153,7 +153,19 @@ export function Preloader({ children }: { children: ReactNode }) {
       duration: intro.flightMs,
       easing: "cubic-bezier(.35, 0, .22, 1)",
     });
-    return () => flight.cancel();
+    // The subtitle resumes its place in the header during flight. Ease the
+    // name from the portrait's midpoint into the space above the subtitle.
+    const title = header.querySelector("h1");
+    const photo = header.querySelector(".profileAvatar")?.getBoundingClientRect();
+    const word = title?.getBoundingClientRect();
+    const titleFlight = title && photo && word ? title.animate([
+      { transform: `translateY(${(photo.top + photo.bottom - word.top - word.bottom) / 2}px)` },
+      { transform: "translateY(0)" },
+    ], { duration: intro.flightMs, easing: "cubic-bezier(.35, 0, .22, 1)" }) : undefined;
+    return () => {
+      flight.cancel();
+      titleFlight?.cancel();
+    };
   }, [phase]);
 
   useEffect(() => {

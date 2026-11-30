@@ -1,0 +1,39 @@
+"use client";
+
+import { UserGroup } from "kubai-icons-react";
+import { useEffect, useState } from "react";
+import { siteConfig } from "../config";
+
+export function VisitorCount() {
+  const [count, setCount] = useState<number | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    let id: string | null = null;
+    try {
+      const key = "arex-visitor-id";
+      id = localStorage.getItem(key);
+      if (!id) {
+        const newId = crypto.randomUUID();
+        localStorage.setItem(key, newId);
+        id = newId;
+      }
+    } catch {
+      // Read the total without counting refreshes when storage is unavailable.
+    }
+    void fetch("/api/visitors", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id }),
+      signal: controller.signal,
+    }).then(async response => {
+      if (response.ok) setCount((await response.json()).count);
+    }).catch(() => {});
+    return () => controller.abort();
+  }, []);
+
+  if (count === null) return null;
+  return <span className="visitorCount" title="Unique browsers">
+    <UserGroup {...siteConfig.icons} size={16} aria-hidden="true" />
+    {count.toLocaleString("en")}<span className="visitorLabel"> visitors</span>
+  </span>;
+}

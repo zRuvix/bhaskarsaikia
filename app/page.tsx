@@ -5,6 +5,7 @@ import { ListeningStatus } from "../components/listening-status";
 import { Preloader } from "../components/preloader";
 import { Profile } from "../components/profile";
 import { Projects } from "../components/projects";
+import { VisitorCount } from "../components/visitor-count";
 
 export default function Home() {
   return (
@@ -15,7 +16,10 @@ export default function Home() {
         <Projects />
         <GithubActivity />
         <RandomQuote />
-        <PixelEarth />
+        <footer className="portfolioFooter">
+          <VisitorCount />
+          <PixelEarth />
+        </footer>
       </main>
     </Preloader>
   );
