@@ -1,6 +1,10 @@
 import { PixelEarth } from "../components/pixel-earth";
 import { RandomQuote } from "../components/random-quote";
 import { GithubActivity } from "../components/github-activity";
+import { Doodles } from "../components/doodles";
+import { doodleArt } from "../components/doodle-art";
+import { siteConfig } from "../config";
+import { LatestCommits } from "../components/latest-commits";
 import { ListeningStatus } from "../components/listening-status";
 import { Preloader } from "../components/preloader";
 import { Profile } from "../components/profile";
@@ -8,16 +12,25 @@ import { Projects } from "../components/projects";
 import { VisitorCount } from "../components/visitor-count";
 
 export default function Home() {
+  const art = doodleArt();
+  const { credit } = siteConfig.doodles;
   return (
     <Preloader>
       <main>
+        <Doodles art={art} />
         <Profile />
         <ListeningStatus />
         <Projects />
         <GithubActivity />
+        <LatestCommits />
         <RandomQuote />
         <footer className="portfolioFooter">
           <VisitorCount />
+          {art.length > 0 && credit.text && (
+            <p className="doodleCredit">
+              {credit.url ? <a href={credit.url}>{credit.text}</a> : credit.text}
+            </p>
+          )}
           <PixelEarth />
         </footer>
       </main>

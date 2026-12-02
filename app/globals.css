@@ -23,7 +23,8 @@ body {
   color: var(--text);
   font: 16px/1.6 "Nunito", sans-serif;
 }
-main { max-width: 676px; margin: auto; padding: clamp(48px, 10vh, 90px) 24px 0; }
+body { overflow-x: clip; }
+main { position: relative; max-width: 676px; margin: auto; padding: clamp(48px, 10vh, 90px) 24px 0; }
 header, .sectionHeading, .projectHeading { display: flex; align-items: center; gap: 16px; }
 .identity { flex: 1; }
 .visitorCount { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -237,7 +238,7 @@ html::-webkit-scrollbar { display: none; }
   }
 
   /* Page entrance: elements wait hidden until the reveal observer marks them. */
-  .js [data-reveal]:not([data-revealed]):not([data-reveal="words"], [data-reveal="cells"], [data-reveal="earth"]),
+  .js [data-reveal]:not([data-revealed]):not([data-reveal="words"], [data-reveal="cells"], [data-reveal="earth"], [data-reveal="rail"]),
   .js [data-reveal="words"]:not([data-revealed]) > span,
   .js [data-reveal="cells"]:not([data-revealed]) :is(.activityDay, .calendarWeekdays, small),
   .js [data-reveal="line"]:not([data-revealed])::after { opacity: 0; }
@@ -380,6 +381,154 @@ html::-webkit-scrollbar { display: none; }
 @media (max-width: 620px) {
   .activityCalendar { --cell-min: 12px; --cell-height: 12px; --cell-gap: 3px; }
 }
+
+.commitLog { position: relative; margin: 0; padding: 4px 0 0; list-style: none; }
+/* The rail runs between the first and last node. */
+.commitLog::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: 30px;
+  left: 4.5px;
+  width: 1px;
+  background: var(--line);
+  transform-origin: top;
+}
+.commitRow {
+  position: relative;
+  display: flex;
+  gap: 18px;
+  padding: 10px 0;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.commitRow:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+.commitNode {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 8px;
+  border: 1px solid var(--muted);
+  background: var(--bg);
+  border-radius: 2px;
+}
+.commitLog li:first-child .commitNode { background: var(--text); border-color: var(--text); }
+.commitBody { display: grid; gap: 2px; min-width: 0; }
+.commitMessage { line-height: 1.45; text-wrap: pretty; overflow-wrap: anywhere; }
+.commitType {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--muted);
+  font: 12px/18px "Istok Web", sans-serif;
+  vertical-align: 1px;
+}
+.commitMeta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; color: var(--muted); font: 13px "Istok Web", sans-serif; }
+.commitMeta > * + *::before { content: "·"; margin-right: 8px; }
+.commitRepo { display: inline-flex; align-items: center; gap: 4px; }
+.commitRepo svg { color: var(--icon-muted); }
+.commitMeta code { font: 12px ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .02em; }
+@media (prefers-reduced-motion: no-preference) {
+  .commitNode { transition: transform 300ms cubic-bezier(.3, 1.7, .5, 1), background-color 160ms ease-out, border-color 160ms ease-out; }
+  .commitMessage { transition: transform 260ms cubic-bezier(.2, .8, .25, 1); }
+  .commitRow:is(:hover, :focus-visible) .commitNode { transform: rotate(45deg) scale(1.1); background: var(--text); border-color: var(--text); }
+  .commitRow:is(:hover, :focus-visible) .commitMessage { transform: translateX(3px); }
+  .commitRow:active .commitNode { transform: rotate(45deg) scale(.85); transition-duration: 80ms; }
+
+  .js [data-reveal="rail"]:not([data-revealed])::before,
+  .js [data-reveal="commit"]:not([data-revealed]) { opacity: 0; }
+  [data-revealed][data-reveal="rail"]::before {
+    animation: reveal-rail 1000ms cubic-bezier(.65, 0, .2, 1) calc(var(--reveal-delay, 0ms) + 80ms) backwards;
+  }
+  [data-revealed][data-reveal="commit"] .commitBody {
+    animation: reveal-rise 760ms cubic-bezier(.16, 1, .3, 1) calc(var(--reveal-delay, 0ms) + 60ms) backwards;
+  }
+  [data-revealed][data-reveal="commit"] .commitNode {
+    animation: reveal-node 620ms cubic-bezier(.3, 1.6, .5, 1) var(--reveal-delay, 0ms) backwards;
+  }
+}
+@keyframes reveal-rail { from { transform: scaleY(0); } }
+@keyframes reveal-node { from { opacity: 0; transform: rotate(-135deg) scale(0); } }
+
+.doodles { position: absolute; inset: 0; pointer-events: none; }
+.doodle {
+  position: absolute;
+  pointer-events: auto;
+  color: var(--muted);
+  rotate: var(--tilt, 0deg);
+  transition: color 200ms ease-out;
+}
+.doodle:hover { color: var(--text); }
+.doodle svg { display: block; width: 100%; height: auto; overflow: visible; }
+.doodle .ink { stroke-dasharray: 1; }
+.doodle .dot { fill: currentColor; stroke: none; transform-box: fill-box; transform-origin: center; }
+.doodle text { font: 700 15px "Nunito", sans-serif; }
+.doodle .fill { fill: #ef5d7a; stroke: #ef5d7a; }
+.doodle .blush { fill: #f49ab0; stroke: none; opacity: .75; transform-box: fill-box; transform-origin: center; }
+.doodle g[class^="doodle"] { transform-box: fill-box; }
+.doodleFigure, .doodleSway { transform-origin: 50% 100%; }
+.doodleWave, .doodleSign { transform-origin: 0% 100%; }
+.doodleHeart { transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal="doodle"]:not([data-revealed]) { opacity: 0; }
+  [data-revealed][data-reveal="doodle"] .ink {
+    animation: doodle-draw 700ms cubic-bezier(.5, 0, .3, 1) calc(var(--reveal-delay, 0ms) + var(--k, 0) * 70ms) backwards;
+  }
+  [data-revealed][data-reveal="doodle"] .dot,
+  [data-revealed][data-reveal="doodle"] .blush,
+  [data-revealed][data-reveal="doodle"] .fill {
+    animation: doodle-pop 420ms cubic-bezier(.3, 1.6, .5, 1) calc(var(--reveal-delay, 0ms) + 700ms) backwards;
+  }
+  .doodle .fill { transform-box: fill-box; transform-origin: center; }
+
+  /* Idle life, starting once the drawing is done. */
+  [data-revealed] .doodleFigure { animation: doodle-breathe 3.8s ease-in-out calc(var(--reveal-delay, 0ms) + 1.2s) infinite; }
+  [data-revealed] .doodleWave { animation: doodle-wave 1.6s ease-in-out calc(var(--reveal-delay, 0ms) + 1.2s) infinite; }
+  [data-revealed] .doodleSteam { animation: doodle-rise 2.4s ease-in-out calc(var(--reveal-delay, 0ms) + 1.2s) infinite; }
+  [data-revealed] .doodleNotes { animation: doodle-float 2.8s ease-in-out calc(var(--reveal-delay, 0ms) + 1.2s) infinite; }
+  [data-revealed] .doodleSway { animation: doodle-sway 1.4s ease-in-out calc(var(--reveal-delay, 0ms) + 1.2s) infinite alternate; }
+  [data-revealed] .doodleZzz { animation: doodle-float 3.2s ease-in-out calc(var(--reveal-delay, 0ms) + 1.2s) infinite; }
+  [data-revealed] .doodleHeart { animation: doodle-beat 1.3s ease-in-out calc(var(--reveal-delay, 0ms) + 1.2s) infinite; }
+  [data-revealed] .doodleSign { animation: doodle-sway 2.2s ease-in-out calc(var(--reveal-delay, 0ms) + 1.2s) infinite alternate; }
+  .doodle svg { transition: transform 360ms cubic-bezier(.3, 1.6, .5, 1); }
+  .doodle:hover svg { animation: doodle-wiggle 620ms ease-in-out; }
+  .doodle:active svg { transform: translateY(-10px) scale(1.04); transition-duration: 120ms; }
+}
+/* Traced line art, painted in the theme's text colours through a mask. */
+.doodleArt span {
+  display: block;
+  width: 100%;
+  background: currentColor;
+  mask: center / contain no-repeat;
+  -webkit-mask: center / contain no-repeat;
+}
+.doodleCredit { justify-self: center; color: var(--muted); font: 12px "Istok Web", sans-serif; }
+.doodleCredit a { color: inherit; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-revealed].doodleArt span {
+    animation:
+      doodle-arrive 700ms cubic-bezier(.3, 1.5, .5, 1) var(--reveal-delay, 0ms) backwards,
+      doodle-bob 4.2s ease-in-out calc(var(--reveal-delay, 0ms) + 900ms) infinite;
+    transform-origin: 50% 100%;
+  }
+  .doodleArt:hover span { animation: doodle-wiggle 620ms ease-in-out; }
+  .doodleArt { transition: translate 360ms cubic-bezier(.3, 1.6, .5, 1); }
+  .doodleArt:active { translate: 0 -10px; transition-duration: 120ms; }
+}
+@keyframes doodle-arrive { from { opacity: 0; transform: translateY(16px) scale(.6) rotate(-10deg); } }
+@keyframes doodle-bob { 50% { transform: translateY(-4px) rotate(1.5deg); } }
+@keyframes doodle-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes doodle-pop { from { opacity: 0; scale: 0; } }
+@keyframes doodle-breathe { 50% { transform: scaleY(1.025) translateY(-1px); } }
+@keyframes doodle-wave { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-22deg); } 60% { transform: rotate(8deg); } }
+@keyframes doodle-rise { 0% { transform: translateY(2px); opacity: .2; } 50% { opacity: 1; } 100% { transform: translateY(-6px); opacity: 0; } }
+@keyframes doodle-float { 0% { transform: translate(0, 4px); opacity: 0; } 30%, 70% { opacity: 1; } 100% { transform: translate(4px, -10px); opacity: 0; } }
+@keyframes doodle-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes doodle-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(.96); } 45% { transform: scale(1.1); } }
+@keyframes doodle-wiggle { 20% { transform: rotate(-7deg); } 45% { transform: rotate(6deg); } 70% { transform: rotate(-3deg); } }
 
 .randomQuote { max-width: 30rem; margin: 64px auto 0; text-align: center; }
 .randomQuote blockquote { margin: 0; font: 700 clamp(28px, 5vw, 36px)/1.15 "Tangerine", cursive; text-wrap: balance; }

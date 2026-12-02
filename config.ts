@@ -18,6 +18,10 @@ export const siteConfig = {
   github: {
     username: "zRuvix",
     heading: "github activity.",
+    commitsHeading: "latest commits.",
+    commitCount: 5,
+    // Needs GITHUB_TOKEN. Private commits show their message and repo name, unlinked.
+    showPrivateCommits: true,
   },
 
   quotes: {
@@ -80,6 +84,12 @@ export const siteConfig = {
   sound: {
     clickVolume: 0.075,
     greetingVolume: 0.055,
+  },
+
+  doodles: {
+    // Shown under the visitor count whenever images are in public/doodles.
+    // Use the exact wording and link the artist asked for.
+    credit: { text: "", url: "" },
   },
 
   theme: {
