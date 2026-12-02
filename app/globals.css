@@ -494,7 +494,6 @@ html::-webkit-scrollbar { display: none; }
   [data-revealed] .doodleHeart { animation: doodle-beat 1.3s ease-in-out calc(var(--reveal-delay, 0ms) + 1.2s) infinite; }
   [data-revealed] .doodleSign { animation: doodle-sway 2.2s ease-in-out calc(var(--reveal-delay, 0ms) + 1.2s) infinite alternate; }
   .doodle svg { transition: transform 360ms cubic-bezier(.3, 1.6, .5, 1); }
-  .doodle:hover svg { animation: doodle-wiggle 620ms ease-in-out; }
   .doodle:active svg { transform: translateY(-10px) scale(1.04); transition-duration: 120ms; }
 }
 /* Traced line art, painted in the theme's text colours through a mask. */
@@ -514,7 +513,6 @@ html::-webkit-scrollbar { display: none; }
       doodle-bob 4.2s ease-in-out calc(var(--reveal-delay, 0ms) + 900ms) infinite;
     transform-origin: 50% 100%;
   }
-  .doodleArt:hover span { animation: doodle-wiggle 620ms ease-in-out; }
   .doodleArt { transition: translate 360ms cubic-bezier(.3, 1.6, .5, 1); }
   .doodleArt:active { translate: 0 -10px; transition-duration: 120ms; }
 }
@@ -528,7 +526,6 @@ html::-webkit-scrollbar { display: none; }
 @keyframes doodle-float { 0% { transform: translate(0, 4px); opacity: 0; } 30%, 70% { opacity: 1; } 100% { transform: translate(4px, -10px); opacity: 0; } }
 @keyframes doodle-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 @keyframes doodle-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(.96); } 45% { transform: scale(1.1); } }
-@keyframes doodle-wiggle { 20% { transform: rotate(-7deg); } 45% { transform: rotate(6deg); } 70% { transform: rotate(-3deg); } }
 
 .randomQuote { max-width: 30rem; margin: 64px auto 0; text-align: center; }
 .randomQuote blockquote { margin: 0; font: 700 clamp(28px, 5vw, 36px)/1.15 "Tangerine", cursive; text-wrap: balance; }
