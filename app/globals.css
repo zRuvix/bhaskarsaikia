@@ -453,15 +453,33 @@ html::-webkit-scrollbar { display: none; }
 @keyframes reveal-rail { from { transform: scaleY(0); } }
 @keyframes reveal-node { from { opacity: 0; transform: rotate(-135deg) scale(0); } }
 
-.doodles { position: absolute; inset: 0; pointer-events: none; }
+/* Above the page content, so a doodle dropped over a section can still be picked up. */
+.doodles { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .doodle {
   position: absolute;
   pointer-events: auto;
   color: var(--muted);
-  rotate: var(--tilt, 0deg);
-  transition: color 200ms ease-out;
+  /* Held from the head: the swing pivots near the top. */
+  transform-origin: 50% 12%;
+  translate: var(--dx, 0px) var(--dy, 0px);
+  rotate: calc(var(--tilt, 0deg) + var(--swing, 0deg));
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: color 200ms ease-out, rotate 900ms cubic-bezier(.25, 2.2, .45, 1), scale 260ms cubic-bezier(.3, 1.6, .5, 1);
 }
 .doodle:hover { color: var(--text); }
+@media (prefers-reduced-motion: reduce) {
+  .doodle, .doodle[data-dragging] { rotate: var(--tilt, 0deg); transition: color 200ms ease-out; }
+}
+.doodle[data-dragging] {
+  z-index: 5;
+  cursor: grabbing;
+  scale: 1.06;
+  color: var(--text);
+  transition: color 200ms ease-out, rotate 140ms ease-out, scale 200ms cubic-bezier(.3, 1.6, .5, 1);
+}
 .doodle svg { display: block; width: 100%; height: auto; overflow: visible; }
 .doodle .ink { stroke-dasharray: 1; }
 .doodle .dot { fill: currentColor; stroke: none; transform-box: fill-box; transform-origin: center; }
@@ -493,8 +511,6 @@ html::-webkit-scrollbar { display: none; }
   [data-revealed] .doodleZzz { animation: doodle-float 3.2s ease-in-out calc(var(--reveal-delay, 0ms) + 1.2s) infinite; }
   [data-revealed] .doodleHeart { animation: doodle-beat 1.3s ease-in-out calc(var(--reveal-delay, 0ms) + 1.2s) infinite; }
   [data-revealed] .doodleSign { animation: doodle-sway 2.2s ease-in-out calc(var(--reveal-delay, 0ms) + 1.2s) infinite alternate; }
-  .doodle svg { transition: transform 360ms cubic-bezier(.3, 1.6, .5, 1); }
-  .doodle:active svg { transform: translateY(-10px) scale(1.04); transition-duration: 120ms; }
 }
 /* Traced line art, painted in the theme's text colours through a mask. */
 .doodleArt span {
@@ -513,8 +529,6 @@ html::-webkit-scrollbar { display: none; }
       doodle-bob 4.2s ease-in-out calc(var(--reveal-delay, 0ms) + 900ms) infinite;
     transform-origin: 50% 100%;
   }
-  .doodleArt { transition: translate 360ms cubic-bezier(.3, 1.6, .5, 1); }
-  .doodleArt:active { translate: 0 -10px; transition-duration: 120ms; }
 }
 @keyframes doodle-arrive { from { opacity: 0; transform: translateY(16px) scale(.6) rotate(-10deg); } }
 @keyframes doodle-bob { 50% { transform: translateY(-4px) rotate(1.5deg); } }

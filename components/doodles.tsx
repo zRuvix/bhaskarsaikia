@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import type { DoodleArt } from "./doodle-art";
 
 /*
@@ -181,6 +181,49 @@ function place(main: HTMLElement, seed: number, pool: string[]): Placed[] {
 export function Doodles({ art = [] }: { art?: DoodleArt[] }) {
   const layer = useRef<HTMLDivElement>(null);
   const [items, setItems] = useState<Placed[]>([]);
+  // Where each doodle was dropped, kept across re-layouts.
+  const moved = useRef(new Map<number, { x: number; y: number }>());
+
+  /** Drag as if held by the head: the body swings behind the motion, then settles. */
+  function grab(event: ReactPointerEvent<HTMLDivElement>, index: number) {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    const element = event.currentTarget;
+    element.setPointerCapture(event.pointerId);
+    element.dataset.dragging = "";
+    const from = moved.current.get(index) ?? { x: 0, y: 0 };
+    const startX = event.clientX;
+    const startY = event.clientY;
+    let lastX = event.clientX;
+    let lastTime = event.timeStamp;
+    let swing = 0;
+    let still = 0;
+    const move = (pointer: PointerEvent) => {
+      const position = { x: from.x + pointer.clientX - startX, y: from.y + pointer.clientY - startY };
+      const velocity = (pointer.clientX - lastX) / Math.max(1, pointer.timeStamp - lastTime);
+      lastX = pointer.clientX;
+      lastTime = pointer.timeStamp;
+      swing = swing * .6 + Math.max(-24, Math.min(24, -velocity * 16)) * .4;
+      element.style.setProperty("--dx", `${position.x}px`);
+      element.style.setProperty("--dy", `${position.y}px`);
+      element.style.setProperty("--swing", `${swing.toFixed(2)}deg`);
+      moved.current.set(index, position);
+      // Hanging still: let the body come back to rest.
+      clearTimeout(still);
+      still = window.setTimeout(() => { swing = 0; element.style.setProperty("--swing", "0deg"); }, 90);
+    };
+    const drop = () => {
+      clearTimeout(still);
+      delete element.dataset.dragging;
+      element.style.setProperty("--swing", "0deg");
+      element.removeEventListener("pointermove", move);
+      element.removeEventListener("pointerup", drop);
+      element.removeEventListener("pointercancel", drop);
+    };
+    element.addEventListener("pointermove", move);
+    element.addEventListener("pointerup", drop);
+    element.addEventListener("pointercancel", drop);
+  }
 
   useEffect(() => {
     const main = layer.current?.parentElement;
@@ -206,12 +249,17 @@ export function Doodles({ art = [] }: { art?: DoodleArt[] }) {
   return (
     <div ref={layer} className="doodles" aria-hidden="true">
       {items.map((item, index) => {
-        const style = { left: item.left, top: item.top, width: item.size, "--tilt": `${item.tilt}deg` } as CSSProperties;
+        const offset = moved.current.get(index);
+        const style = {
+          left: item.left, top: item.top, width: item.size, "--tilt": `${item.tilt}deg`,
+          "--dx": `${offset?.x ?? 0}px`, "--dy": `${offset?.y ?? 0}px`,
+        } as CSSProperties;
+        const drag = { onPointerDown: (event: ReactPointerEvent<HTMLDivElement>) => grab(event, index) };
         if (!(item.kind in kinds)) {
           const ratio = art.find(entry => entry.src === item.kind)?.ratio ?? 1;
           // A mask filled with currentColor, so the line art follows the theme.
           return (
-            <div key={index} className="doodle doodleArt" data-reveal="doodle" style={style}>
+            <div key={index} className="doodle doodleArt" data-reveal="doodle" style={style} {...drag}>
               <span style={{ aspectRatio: ratio, maskImage: `url("${item.kind}")`, WebkitMaskImage: `url("${item.kind}")` }} />
             </div>
           );
@@ -220,7 +268,7 @@ export function Doodles({ art = [] }: { art?: DoodleArt[] }) {
         stroke = 0;
         return (
           <div key={index} className="doodle" data-reveal="doodle" data-kind={item.kind}
-            style={style}>
+            style={style} {...drag}>
             <svg viewBox="0 0 150 152" fill="none" stroke="currentColor" strokeWidth="3.4"
               strokeLinecap="round" strokeLinejoin="round">
               <g className="doodleFigure">
