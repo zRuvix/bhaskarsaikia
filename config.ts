@@ -12,7 +12,7 @@ export const siteConfig = {
     url: listenUrl,
     heading: "listening.",
     username: "xr.e.z",
-    websocketOrigin: "wss://beta.decord.tech",
+    websocketOrigin: "wss://api.listen.lat",
   },
 
   github: {
