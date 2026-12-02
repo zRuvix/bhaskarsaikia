@@ -109,8 +109,8 @@ export const siteConfig = {
     greetingGapMs: 135,
     identityHoldMs: 600,
     flightMs: 720,
-    holdAfterFlightMs: 60,
-    curtainMs: 280,
+    // The pixel curtain starts dissolving this long before the portrait lands.
+    curtainOverlapMs: 160,
     preloadTimeoutMs: 10000,
   },
 } as const;

@@ -35,8 +35,8 @@ export function RandomQuote() {
 
   return (
     <figure className="randomQuote">
-      <blockquote>“{entry.quote}”</blockquote>
-      <figcaption>{entry.author}</figcaption>
+      <blockquote data-reveal="ink">“{entry.quote}”</blockquote>
+      <figcaption data-reveal="rise">{entry.author}</figcaption>
     </figure>
   );
 }

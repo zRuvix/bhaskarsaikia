@@ -9,6 +9,7 @@ const pitch = 6;
 
 export function PixelEarth() {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const figure = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const surface = canvas.current;
@@ -41,7 +42,9 @@ export function PixelEarth() {
         const longitude = Math.atan2(nx, nz * Math.cos(tilt) - ny * Math.sin(tilt));
         pixels.push({ index: (y * columns + x) * 4, u: .5 + longitude / (2 * Math.PI),
           v: .5 - latitude / Math.PI, light: .46 + .54 * ny - .12 * nx,
-          rim: 110 * Math.exp(-nz * 12) });
+          rim: 110 * Math.exp(-nz * 12),
+          // Materialize from the middle of the horizon outward, with grain.
+          seed: Math.min(1, Math.abs(nx) * 1.1) * .62 + Math.random() * .38 });
       }
     }
 
@@ -50,13 +53,26 @@ export function PixelEarth() {
     let timer = 0;
     let angle = .17;
     let last = 0;
+    let frameRequest = 0;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const settleMs = 1200;
+    // Hidden until the page reveal reaches the footer.
+    let born = motion.matches ? -Infinity : Infinity;
+    const materializing = (now: number) => Number.isFinite(born) && now < born + settleMs;
 
-    function draw() {
+    function draw(now = performance.now()) {
       if (!texture || !surface || !ctx) return;
+      const progress = (now - born) / settleMs * 1.15;
       for (const p of pixels) {
+        const edge = progress - p.seed;
+        if (edge < 0) {
+          frame.data[p.index + 3] = 0;
+          continue;
+        }
         const x = Math.floor(((p.u + angle) % 1) * texture.width);
         const y = Math.min(texture.height - 1, Math.floor(p.v * texture.height));
-        const value = texture.data[(y * texture.width + x) * 4] * p.light + p.rim;
+        // Freshly lit pixels flash once before settling to their shade.
+        const value = texture.data[(y * texture.width + x) * 4] * p.light + p.rim + (edge < .09 ? 150 * (1 - edge / .09) : 0);
         frame.data[p.index] = frame.data[p.index + 1] = frame.data[p.index + 2] = value;
         frame.data[p.index + 3] = 255;
       }
@@ -70,12 +86,23 @@ export function PixelEarth() {
       ctx.globalCompositeOperation = "source-over";
     }
 
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
     function sync() {
       clearInterval(timer);
+      cancelAnimationFrame(frameRequest);
       if (!visible || !texture || document.hidden) return;
       draw();
       last = performance.now();
+      if (materializing(last)) {
+        const loop = (now: number) => {
+          if (!motion.matches) angle = (angle + (now - last) / 180000) % 1;
+          last = now;
+          draw(now);
+          if (materializing(now)) frameRequest = requestAnimationFrame(loop);
+          else sync();
+        };
+        frameRequest = requestAnimationFrame(loop);
+        return;
+      }
       if (motion.matches) return;
       timer = window.setInterval(() => {
         const now = performance.now();
@@ -84,6 +111,14 @@ export function PixelEarth() {
         draw();
       }, 65);
     }
+
+    const holder = figure.current;
+    function reveal(event: Event) {
+      const delay = (event as CustomEvent<{ delay?: number }>).detail?.delay ?? 0;
+      if (!Number.isFinite(born)) born = performance.now() + Math.max(0, delay);
+      sync();
+    }
+    holder?.addEventListener("reveal", reveal);
 
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
     observer.observe(surface);
@@ -104,13 +139,15 @@ export function PixelEarth() {
     return () => {
       img.onload = null;
       clearInterval(timer);
+      cancelAnimationFrame(frameRequest);
+      holder?.removeEventListener("reveal", reveal);
       observer.disconnect();
       motion.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
     };
   }, []);
 
-  return <figure className="pixelEarth">
+  return <figure ref={figure} className="pixelEarth" data-reveal="earth">
     <canvas ref={canvas} width={columns * pitch} height={rows * pitch} role="img"
       aria-label="Earth’s curved horizon seen from orbit, drawn in monochrome pixels." />
   </figure>;

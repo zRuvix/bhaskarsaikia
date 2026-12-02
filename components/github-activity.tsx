@@ -27,10 +27,10 @@ export async function GithubActivity() {
   return (
     <section aria-labelledby="github-activity">
       <div className="sectionHeading">
-        <h2 id="github-activity">{heading}</h2>
-        <a className="githubProfile" href={`https://github.com/${username}`}>@{username}</a>
+        <h2 id="github-activity" data-reveal="ink">{heading}</h2>
+        <a className="githubProfile" data-reveal="rise" href={`https://github.com/${username}`}>@{username}</a>
       </div>
-      {days.length ? <ActivityChart days={days} /> : <p>GitHub activity is currently unavailable.</p>}
+      {days.length ? <ActivityChart days={days} /> : <p data-reveal="rise">GitHub activity is currently unavailable.</p>}
     </section>
   );
 }

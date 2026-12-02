@@ -22,15 +22,15 @@ export function Projects() {
   return (
       <section aria-labelledby="projects">
         <div className="sectionHeading">
-          <h2 id="projects">{siteConfig.projectSection.heading}</h2>
-          <div role="group" aria-label="Project layout">
+          <h2 id="projects" data-reveal="ink">{siteConfig.projectSection.heading}</h2>
+          <div role="group" aria-label="Project layout" data-reveal="rise">
             <IconButton icon={List} aria-label="List view" aria-pressed={view === "list"} onClick={() => changeView("list")} />
             <IconButton icon={Grid} aria-label="Grid view" aria-pressed={view === "grid"} onClick={() => changeView("grid")} />
           </div>
         </div>
         <div className={view === "grid" ? "projects grid" : "projects"}>
           {siteConfig.projects.map((project, index) => (
-            <article key={project.id} style={{ "--project-transition": `project-${index}` } as CSSProperties}>
+            <article key={project.id} data-reveal="line" style={{ "--project-transition": `project-${index}` } as CSSProperties}>
               <div className="projectHeading">
                 <h3>
                   <a className="projectLink" href={project.url} data-kubai-trigger="">

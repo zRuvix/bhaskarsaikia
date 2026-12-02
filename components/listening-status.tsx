@@ -49,9 +49,9 @@ function TrackCard({ track, avatar }: { track: Track; avatar: string | null }) {
   const elapsed = track.playing ? Math.max(0, now - track.receivedAt) : 0;
   const position = Math.min(track.duration, track.position + elapsed);
   return (
-    <div className="listeningCard">
+    <div className="listeningCard" data-reveal="rise">
       <ListeningPhoto key={track.artwork} artwork={track.artwork} avatar={avatar} title={track.title} />
-      <div className="trackDetails">
+      <div className="trackDetails" key={`${track.title}|${track.artist}`}>
         <div className="trackStatus">
           <StatusIcon {...siteConfig.icons} size={16} />
           <span>{track.playing ? "Playing" : "Paused"} on listen.lat{track.inRoom && " · In a room"}</span>
@@ -61,8 +61,11 @@ function TrackCard({ track, avatar }: { track: Track; avatar: string | null }) {
         </a> : track.title}</h3>
         <p className="trackArtist">{track.artist}</p>
         {track.duration > 0 && <div className="trackTimeline">
-          <progress aria-label="Track position" aria-valuetext={`${timeLabel(position)} of ${timeLabel(track.duration)}`}
-            value={position} max={track.duration} />
+          <div className="trackBar" role="progressbar" aria-label="Track position"
+            aria-valuemin={0} aria-valuemax={track.duration} aria-valuenow={Math.round(position)}
+            aria-valuetext={`${timeLabel(position)} of ${timeLabel(track.duration)}`}>
+            <span style={{ transform: `scaleX(${track.duration ? position / track.duration : 0})` }} />
+          </div>
           <div className="trackTimes"><span>{timeLabel(position)}</span><span>{timeLabel(track.duration)}</span></div>
         </div>}
       </div>
@@ -145,9 +148,9 @@ export function ListeningStatus() {
   if (!available) return null;
   return (
     <section aria-labelledby="listening">
-      <h2 id="listening">{siteConfig.listening.heading}</h2>
+      <h2 id="listening" data-reveal="ink">{siteConfig.listening.heading}</h2>
       {track ? <TrackCard track={track} avatar={avatar} /> : (
-        <div className="listeningCard">
+        <div className="listeningCard" data-reveal="rise">
           <ListeningPhoto avatar={avatar} />
           <p className="trackStatus"><Headphones {...siteConfig.icons} size={16} />Online on listen.lat</p>
         </div>

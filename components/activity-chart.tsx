@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 
 export type ActivityDay = { date: string; count: number };
 const dateLabel = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -38,8 +38,8 @@ export function ActivityChart({ days }: { days: ActivityDay[] }) {
 
   return (
     <div className="activityCalendar">
-      <p className="activitySummary"><strong>{total.toLocaleString("en")}</strong> contributions in the past year</p>
-      <div className="calendarLayout">
+      <p className="activitySummary" data-reveal="rise"><strong>{total.toLocaleString("en")}</strong> contributions in the past year</p>
+      <div className="calendarLayout" data-reveal="cells">
         <div className="calendarWeekdays" aria-hidden="true">
           <span style={{ gridRow: 3 }}>Mon</span>
           <span style={{ gridRow: 5 }}>Wed</span>
@@ -52,7 +52,7 @@ export function ActivityChart({ days }: { days: ActivityDay[] }) {
                 data-level={Math.ceil(4 * Math.sqrt(count / peak))}
                 aria-pressed={selected === index} tabIndex={selected === index ? 0 : -1}
                 aria-label={`${dateLabel.format(date)}, ${count} contribution${count === 1 ? "" : "s"}`}
-                style={{ gridColumn: column, gridRow: row }}
+                style={{ gridColumn: column, gridRow: row, "--wave": columns - column + row * 2 } as CSSProperties}
                 onPointerEnter={event => { if (event.pointerType === "mouse") setSelected(index); }}
                 onFocus={() => setSelected(index)} onClick={() => setSelected(index)}
                 onKeyDown={event => navigate(event, index)} />
@@ -64,7 +64,7 @@ export function ActivityChart({ days }: { days: ActivityDay[] }) {
           </div>
         </div>
       </div>
-      <div className="activityReadout"><time dateTime={day.date}>{dateLabel.format(new Date(day.date))}</time>
+      <div className="activityReadout" data-reveal="rise"><time dateTime={day.date}>{dateLabel.format(new Date(day.date))}</time>
         <span>{day.count} contribution{day.count === 1 ? "" : "s"}</span></div>
     </div>
   );

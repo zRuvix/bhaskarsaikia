@@ -30,5 +30,5 @@ export function ThemeToggle() {
     });
   }
 
-  return <IconButton icon={light ? Moon : Sun} onClick={toggle} aria-label={light ? "Switch to dark theme" : "Switch to light theme"} />;
+  return <IconButton data-reveal="pop" icon={light ? Moon : Sun} onClick={toggle} aria-label={light ? "Switch to dark theme" : "Switch to light theme"} />;
 }

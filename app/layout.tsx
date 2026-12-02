@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 };
 
 const initializeAppearance = `
+  document.documentElement.classList.add("js");
   try {
     document.documentElement.dataset.theme = localStorage.getItem(${JSON.stringify(siteConfig.theme.storageKey)}) || ${JSON.stringify(siteConfig.theme.initial)};
   } catch {}

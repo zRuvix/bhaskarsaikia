@@ -1,8 +1,10 @@
 "use client";
 import { siteConfig } from "../config";
 
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { MotionConfig } from "motion/react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { PixelCurtain, waveDelay, type Point } from "./pixel-curtain";
+import { startReveal } from "./reveal";
 
 const { intro, myInfo } = siteConfig;
 const { greetings } = intro;
@@ -17,7 +19,8 @@ export function ProfileMark({ name = false }: { name?: boolean }) {
 
 export function Preloader({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<Phase>("pending");
-  const [index, setIndex] = useState(0);
+  const [step, setStep] = useState(0);
+  const [landing, setLanding] = useState<Point | null>(null);
   const content = useRef<HTMLDivElement>(null);
   const origin = useRef({ x: 0, y: 0 });
   const decided = useRef(false);
@@ -75,7 +78,7 @@ export function Preloader({ children }: { children: ReactNode }) {
         return;
       }
       started = performance.now();
-      setIndex(step % greetings.length);
+      setStep(step);
       tick();
       schedule();
     }
@@ -121,6 +124,8 @@ export function Preloader({ children }: { children: ReactNode }) {
       const x = current.m41 + (document.documentElement.clientWidth - photo.left - word.right) / 2;
       const y = current.m42 + (innerHeight - photo.top - photo.bottom) / 2;
       origin.current = { x, y };
+      // Where the portrait's center will rest once the header lands.
+      setLanding({ x: (photo.left + photo.right) / 2 - current.m41, y: (photo.top + photo.bottom) / 2 - current.m42 });
       header.style.setProperty("--travel-x", `${x}px`);
       header.style.setProperty("--travel-y", `${y}px`);
     }
@@ -153,6 +158,14 @@ export function Preloader({ children }: { children: ReactNode }) {
       duration: intro.flightMs,
       easing: "cubic-bezier(.35, 0, .22, 1)",
     });
+    // The portrait lifts slightly mid-flight and settles as it lands.
+    const avatar = header.querySelector<HTMLElement>(".profileAvatar");
+    const lift = avatar?.animate([
+      { transform: "scale(1)" },
+      { transform: "scale(1.08)", offset: .42 },
+      { transform: "scale(.97)", offset: .86 },
+      { transform: "scale(1)" },
+    ], { duration: intro.flightMs + 160, easing: "cubic-bezier(.45, 0, .3, 1)" });
     // The subtitle resumes its place in the header during flight. Ease the
     // name from the portrait's midpoint into the space above the subtitle.
     const title = header.querySelector("h1");
@@ -164,6 +177,7 @@ export function Preloader({ children }: { children: ReactNode }) {
     ], { duration: intro.flightMs, easing: "cubic-bezier(.35, 0, .22, 1)" }) : undefined;
     return () => {
       flight.cancel();
+      lift?.cancel();
       titleFlight?.cancel();
     };
   }, [phase]);
@@ -186,19 +200,46 @@ export function Preloader({ children }: { children: ReactNode }) {
     return () => clearTimeout(timer);
   }, [locked, phase]);
 
+  const dissolveDelay = Math.max(0, intro.flightMs - intro.curtainOverlapMs);
+  const curtainOrigin = useRef<Point | null>(null);
+  if (phase === "flight" && !curtainOrigin.current) {
+    curtainOrigin.current = landing ?? { x: innerWidth / 2, y: innerHeight / 2 };
+  }
+
+  const stopReveal = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    const root = content.current;
+    if (!root || stopReveal.current) return;
+    if (phase === "flight" && curtainOrigin.current) {
+      const from = curtainOrigin.current;
+      const startsAt = performance.now() + dissolveDelay;
+      stopReveal.current = startReveal(root, (x, y) => startsAt - performance.now() + waveDelay(from, x, y), startsAt + 900);
+    } else if (phase === "skip" || phase === "done") {
+      stopReveal.current = startReveal(root);
+    }
+  }, [phase, dissolveDelay]);
+  useEffect(() => () => stopReveal.current?.(), []);
+
+  const index = step % Math.max(1, greetings.length);
+  const previous = step > 0 ? (step - 1) % greetings.length : null;
+
   return (
     <MotionConfig reducedMotion="user">
-      {phase === "pending" && <div className="introCurtain" aria-hidden="true" />}
-      <AnimatePresence initial={false} onExitComplete={() => setPhase("done")}>
-        {(phase === "greetings" || phase === "identity") && (
-          <motion.div key="curtain" className="introCurtain" aria-hidden="true"
-            exit={{ transform: "translate3d(0,-100%,0)" }}
-            transition={{ type: "tween", duration: intro.curtainMs / 1000, delay: (intro.flightMs + intro.holdAfterFlightMs) / 1000, ease: [0.23, 1, 0.32, 1] }} />
-        )}
-      </AnimatePresence>
-      {phase === "greetings" && <div className="introGreeting" aria-hidden="true"><span lang={greetings[index].lang}>{greetings[index].text}</span></div>}
+      {(phase === "pending" || phase === "greetings" || phase === "identity") && <div className="introCurtain" aria-hidden="true" />}
+      {phase === "flight" && curtainOrigin.current && (
+        <PixelCurtain origin={curtainOrigin.current} delay={dissolveDelay} onDone={() => setPhase("done")} />
+      )}
+      {(phase === "greetings" || phase === "identity") && greetings.length > 0 && (
+        <div className="introGreeting" aria-hidden="true" data-leaving={phase === "identity" ? "" : undefined}
+          style={{ "--step": step } as CSSProperties}>
+          <span className="greetingMark" />
+          <span className="greetingWords">
+            {previous !== null && <span key={`out-${step}`} className="greetingOut" lang={greetings[previous].lang}>{greetings[previous].text}</span>}
+            <span key={step} className="greetingIn" lang={greetings[index].lang}>{greetings[index].text}</span>
+          </span>
+        </div>
+      )}
       <div ref={content} data-intro-phase={phase} inert={locked && phase !== "pending"}>{children}</div>
     </MotionConfig>
   );
 }
-
