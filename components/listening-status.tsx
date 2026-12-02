@@ -95,17 +95,29 @@ export function ListeningStatus() {
           return;
         }
         if (message?.type !== "now_playing") return;
-        const next = message.listening;
-        if (next !== null && !(typeof next?.title === "string" && typeof next.artist === "string" && typeof next.playing === "boolean")) return;
+        const status = message.status;
+        if (status === null) {
+          setAvailable(false);
+          setTrack(null);
+          setAvatar(null);
+          return;
+        }
+        if (!["online", "listening", "paused"].includes(status?.state)) return;
+        const next = status.listening;
+        if (status.state === "online" ? next !== null :
+          typeof next?.title !== "string" || typeof next.artist !== "string") return;
+        const playing = status.state === "listening";
+        const elapsed = playing && Number.isFinite(message.server_time_ms)
+          ? Math.max(0, Date.now() - message.server_time_ms) : 0;
         // Anchor the server's playback snapshot to a monotonic local clock.
         setTrack(next && {
           title: next.title,
           artist: next.artist,
-          playing: next.playing,
+          playing,
           artwork: typeof next.artwork_url === "string" && next.artwork_url.startsWith("https://") ? next.artwork_url : null,
           spotifyUrl: typeof next.spotify_url === "string" && next.spotify_url.startsWith("https://open.spotify.com/track/") ? next.spotify_url : null,
           duration: Number.isFinite(next.duration_ms) ? Math.max(0, next.duration_ms) : 0,
-          position: Number.isFinite(next.position_ms) ? Math.max(0, next.position_ms) : 0,
+          position: Number.isFinite(next.position_ms) ? Math.max(0, next.position_ms + elapsed) : 0,
           receivedAt: performance.now(),
           inRoom: next.in_room === true,
         });
@@ -137,7 +149,7 @@ export function ListeningStatus() {
       {track ? <TrackCard track={track} avatar={avatar} /> : (
         <div className="listeningCard">
           <ListeningPhoto avatar={avatar} />
-          <p className="trackStatus"><Headphones {...siteConfig.icons} size={16} />Not listening right now</p>
+          <p className="trackStatus"><Headphones {...siteConfig.icons} size={16} />Online on listen.lat</p>
         </div>
       )}
     </section>
