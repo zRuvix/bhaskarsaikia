@@ -67,6 +67,15 @@ export const siteConfig = {
       medium: "Design library",
       description: "Browse design styles for inspiration or bring one into your AI coding agent through MCP.",
     },
+    {
+      id: "genkai",
+      preview: "/previews/genkai.webp",
+      logo: "/logos/genkai.webp",
+      title: "Genkai",
+      url: "https://github.com/zRuvix/genkai",
+      medium: "Developer tool",
+      description: "Track token usage, estimated API costs, and subscription limits for AI coding agents in your terminal or on your desktop.",
+    },
   ],
 
   projectSection: {
@@ -78,7 +87,7 @@ export const siteConfig = {
     language: "en",
     titleSuffix: "Design & development",
     awayTitle: "Come back 👋",
-    description: "Explore Bhaskar’s design and development portfolio, featuring Imaginry, What Did You Make?, listen.lat, and Motions.top.",
+    description: "Explore Bhaskar’s design and development portfolio, featuring Imaginry, What Did You Make?, listen.lat, Motions.top, and Genkai.",
   },
 
   sound: {
