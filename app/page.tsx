@@ -10,6 +10,7 @@ import { Preloader } from "../components/preloader";
 import { Profile } from "../components/profile";
 import { Projects } from "../components/projects";
 import { VisitorCount } from "../components/visitor-count";
+import { StylePicker } from "../components/style-picker";
 
 export default function Home() {
   const art = doodleArt();
@@ -17,6 +18,7 @@ export default function Home() {
   return (
     <Preloader>
       <main>
+        <StylePicker />
         <Doodles art={art} />
         <Profile />
         <ListeningStatus />

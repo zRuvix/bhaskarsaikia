@@ -27,6 +27,9 @@ const initializeAppearance = `
   document.documentElement.dataset.theme = mode === "system"
     ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
     : mode;
+  var style = ${JSON.stringify(siteConfig.theme.initialStyle)};
+  try { style = localStorage.getItem(${JSON.stringify(siteConfig.theme.styleStorageKey)}) || style; } catch {}
+  document.documentElement.dataset.style = style === "cosmic" ? "cosmic" : "default";
 `;
 
 export default function Layout({ children }: { children: React.ReactNode }) {

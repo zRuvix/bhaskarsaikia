@@ -105,6 +105,9 @@ export const siteConfig = {
     // "system" follows the visitor's OS setting. The toggle cycles system → light → dark.
     initial: "dark" satisfies "system" | "dark" | "light",
     storageKey: "arex-theme",
+    // Visual style picked from the top-right dropdown.
+    initialStyle: "default" satisfies "default" | "cosmic",
+    styleStorageKey: "arex-style",
   },
 
   icons: {
