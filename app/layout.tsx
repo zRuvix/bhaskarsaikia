@@ -29,7 +29,7 @@ const initializeAppearance = `
     : mode;
   var style = ${JSON.stringify(siteConfig.theme.initialStyle)};
   try { style = localStorage.getItem(${JSON.stringify(siteConfig.theme.styleStorageKey)}) || style; } catch {}
-  document.documentElement.dataset.style = style === "cosmic" ? "cosmic" : "default";
+  document.documentElement.dataset.style = ["cosmic", "snow"].includes(style) ? style : "default";
 `;
 
 export default function Layout({ children }: { children: React.ReactNode }) {

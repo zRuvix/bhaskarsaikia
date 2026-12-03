@@ -622,6 +622,15 @@ html::-webkit-scrollbar { display: none; }
     linear-gradient(148deg, transparent 38%, color-mix(in srgb, var(--text) 35%, transparent) 50%, transparent 54%),
     var(--bg);
 }
+.styleSwatch[data-swatch="snow"] {
+  background:
+    radial-gradient(circle at 28% 22%, var(--text) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 70% 40%, var(--muted) 0 .9px, transparent 1.6px),
+    radial-gradient(circle at 44% 70%, var(--text) 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 80% 82%, var(--muted) 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 16% 86%, var(--muted) 0 .7px, transparent 1.3px),
+    var(--bg);
+}
 
 .stylePickerMenu {
   position: absolute;

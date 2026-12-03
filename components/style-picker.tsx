@@ -1,13 +1,14 @@
 "use client";
 import { siteConfig } from "../config";
 
-import { ChevronDown } from "kubai-icons-react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { Snowfall } from "./snowfall";
 import { Starfield } from "./starfield";
 
 export const styles = [
   { id: "default", label: "Default", hint: "Plain and quiet" },
   { id: "cosmic", label: "Cosmic", hint: "Drifting stars" },
+  { id: "snow", label: "Snow", hint: "Soft falling flakes" },
 ] as const;
 
 type Style = (typeof styles)[number]["id"];
@@ -90,6 +91,7 @@ export function StylePicker() {
   return (
     <>
       {style === "cosmic" && <Starfield />}
+      {style === "snow" && <Snowfall />}
       <div ref={wrapper} className="stylePicker" data-open={open || undefined} data-reveal="rise">
         <button ref={trigger} type="button" className="stylePickerTrigger"
           aria-haspopup="listbox" aria-expanded={open} aria-controls={listId}
@@ -97,7 +99,9 @@ export function StylePicker() {
           onClick={() => (open ? setOpen(false) : show())} onKeyDown={onTriggerKey}>
           <span className="styleSwatch" data-swatch={style} aria-hidden="true" />
           <span>{current.label}</span>
-          <ChevronDown {...siteConfig.icons} variant="outline" size={14} />
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M3 4.5 6 7.5l3-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </button>
         <ul id={listId} role="listbox" aria-label="Theme" className="stylePickerMenu" tabIndex={-1} onKeyDown={onListKey}>
           {styles.map((item, index) => (

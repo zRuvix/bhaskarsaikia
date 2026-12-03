@@ -106,7 +106,7 @@ export const siteConfig = {
     initial: "dark" satisfies "system" | "dark" | "light",
     storageKey: "arex-theme",
     // Visual style picked from the top-right dropdown.
-    initialStyle: "default" satisfies "default" | "cosmic",
+    initialStyle: "default" satisfies "default" | "cosmic" | "snow",
     styleStorageKey: "arex-style",
   },
 
