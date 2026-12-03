@@ -11,6 +11,8 @@ export function transitionView(kind: "theme" | "layout", update: () => void) {
   const root = document.documentElement;
   root.dataset.transition = kind;
   const transition = document.startViewTransition(() => flushSync(update));
+  // A quick second click skips this transition; that is expected, not an error.
+  transition.ready.catch(() => {});
   const sequence = ++latestTransition;
   void transition.finished.finally(() => {
     if (sequence === latestTransition) delete root.dataset.transition;

@@ -20,9 +20,13 @@ export const metadata: Metadata = {
 
 const initializeAppearance = `
   document.documentElement.classList.add("js");
-  try {
-    document.documentElement.dataset.theme = localStorage.getItem(${JSON.stringify(siteConfig.theme.storageKey)}) || ${JSON.stringify(siteConfig.theme.initial)};
-  } catch {}
+  var mode = ${JSON.stringify(siteConfig.theme.initial)};
+  try { mode = localStorage.getItem(${JSON.stringify(siteConfig.theme.storageKey)}) || mode; } catch {}
+  if (mode !== "light" && mode !== "dark") mode = "system";
+  document.documentElement.dataset.themeMode = mode;
+  document.documentElement.dataset.theme = mode === "system"
+    ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+    : mode;
 `;
 
 export default function Layout({ children }: { children: React.ReactNode }) {

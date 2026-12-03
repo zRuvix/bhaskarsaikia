@@ -198,11 +198,12 @@ html::-webkit-scrollbar { display: none; }
   background: currentColor;
   transform: rotate(calc(var(--step, 0) * 45deg));
 }
+/* No hard clip box: words fade in and out of the page through a soft mask. */
 .greetingWords {
   display: inline-grid;
-  overflow: hidden;
-  padding: .12em .2em;
-  margin: -.12em -.2em;
+  padding: .35em .2em;
+  margin: -.35em -.2em;
+  mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent);
 }
 .greetingWords > span { grid-area: 1 / 1; white-space: nowrap; }
 .greetingOut { visibility: hidden; }
@@ -220,10 +221,12 @@ html::-webkit-scrollbar { display: none; }
   transform: translate(var(--travel-x, 0px), var(--travel-y, 0px));
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-intro-phase="identity"] .profileAvatar img {
+  /* Kept through the flight: the identity hold is shorter than these, and
+     dropping the rule mid-way would snap them to their end state. */
+  :is([data-intro-phase="identity"], [data-intro-phase="flight"]) .profileAvatar img {
     animation: intro-portrait 620ms cubic-bezier(.2,.9,.15,1) 90ms both;
   }
-  [data-intro-phase="identity"] .profileWord {
+  :is([data-intro-phase="identity"], [data-intro-phase="flight"]) .profileWord {
     animation: intro-name 560ms cubic-bezier(.22,.85,.2,1) 200ms both;
   }
 
@@ -314,13 +317,13 @@ html::-webkit-scrollbar { display: none; }
   to { opacity: 1; transform: none; filter: blur(0); clip-path: inset(-20% -3px -20% -3px); }
 }
 @keyframes greeting-in {
-  from { opacity: 0; transform: translateY(85%) rotate(6deg); filter: blur(3px); }
+  from { opacity: 0; transform: translateY(60%); }
 }
 @keyframes greeting-out {
-  to { opacity: 0; transform: translateY(-85%) rotate(-4deg); filter: blur(3px); }
+  to { opacity: 0; transform: translateY(-60%); }
 }
 @keyframes greeting-leave {
-  to { opacity: 0; transform: scale(.92); filter: blur(8px); }
+  to { opacity: 0; transform: scale(.96); }
 }
 @keyframes reveal-rise {
   from { opacity: 0; transform: translateY(18px); filter: blur(6px); }

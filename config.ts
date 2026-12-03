@@ -93,7 +93,8 @@ export const siteConfig = {
   },
 
   theme: {
-    initial: "dark" satisfies "dark" | "light",
+    // "system" follows the visitor's OS setting. The toggle cycles system → light → dark.
+    initial: "dark" satisfies "system" | "dark" | "light",
     storageKey: "arex-theme",
   },
 

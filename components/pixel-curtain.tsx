@@ -36,29 +36,31 @@ export function PixelCurtain({ origin, delay, onDone }: { origin: Point; delay: 
       finish.current();
       return;
     }
-    const width = document.documentElement.clientWidth;
-    const height = innerHeight;
     const ratio = Math.min(2, devicePixelRatio || 1);
-    surface.width = Math.ceil(width * ratio);
-    surface.height = Math.ceil(height * ratio);
-    ctx.scale(ratio, ratio);
+    surface.width = Math.ceil(document.documentElement.clientWidth * ratio);
+    surface.height = Math.ceil(innerHeight * ratio);
+    // Work in device pixels with a whole-pixel cell, so every cell edge lands
+    // on a pixel boundary and clearing one cell never nicks its neighbours.
+    const size = Math.max(1, Math.round(cell * ratio));
     ctx.fillStyle = getComputedStyle(document.body).backgroundColor;
+    ctx.fillRect(0, 0, surface.width, surface.height);
 
-    const columns = Math.ceil(width / cell);
-    const rows = Math.ceil(height / cell);
+    const columns = Math.ceil(surface.width / size);
+    const rows = Math.ceil(surface.height / size);
     // Center the grid so partial cells sit evenly on both edges.
-    const offsetX = (width - columns * cell) / 2;
-    const offsetY = (height - rows * cell) / 2;
+    const offsetX = Math.round((surface.width - columns * size) / 2);
+    const offsetY = Math.round((surface.height - rows * size) / 2);
     const count = columns * rows;
-    const cx = new Float32Array(count);
-    const cy = new Float32Array(count);
+    const x0 = new Int32Array(count);
+    const y0 = new Int32Array(count);
     const start = new Float32Array(count);
+    const gone = new Uint8Array(count);
     let last = 0;
     for (let row = 0, i = 0; row < rows; row++) {
       for (let column = 0; column < columns; column++, i++) {
-        cx[i] = offsetX + (column + .5) * cell;
-        cy[i] = offsetY + (row + .5) * cell;
-        start[i] = waveDelay(origin, cx[i], cy[i]) + Math.random() * jitterMs;
+        x0[i] = offsetX + column * size;
+        y0[i] = offsetY + row * size;
+        start[i] = waveDelay(origin, (x0[i] + size / 2) / ratio, (y0[i] + size / 2) / ratio) + Math.random() * jitterMs;
         last = Math.max(last, start[i]);
       }
     }
@@ -66,24 +68,25 @@ export function PixelCurtain({ origin, delay, onDone }: { origin: Point; delay: 
 
     let frame = 0;
     const began = performance.now() + delay;
+    // The solid fill stays on the canvas; each frame only touches the cells
+    // the wave is passing through, instead of repainting the whole screen.
     function draw(now: number) {
       const t = now - began;
-      ctx!.clearRect(0, 0, width, height);
-      if (t <= 0) {
-        ctx!.fillRect(0, 0, width, height);
-      } else {
+      if (t > 0) {
         ctx!.beginPath();
         for (let i = 0; i < count; i++) {
+          if (gone[i]) continue;
           const p = (t - start[i]) / cellMs;
-          if (p >= 1) continue;
-          if (p <= 0) {
-            // Overdraw by a hair so untouched neighbours never show seams.
-            ctx!.rect(cx[i] - cell / 2 - .5, cy[i] - cell / 2 - .5, cell + 1, cell + 1);
+          if (p <= 0) continue;
+          ctx!.clearRect(x0[i], y0[i], size, size);
+          if (p >= 1) {
+            gone[i] = 1;
             continue;
           }
           const e = ease(p);
-          const size = (cell + 1) * (1 - e);
-          ctx!.roundRect(cx[i] - size / 2, cy[i] - size / 2, size, size, size * .32 * e);
+          const side = size * (1 - e);
+          const inset = (size - side) / 2;
+          ctx!.roundRect(x0[i] + inset, y0[i] + inset, side, side, side * .32 * e);
         }
         ctx!.fill();
       }
@@ -93,7 +96,6 @@ export function PixelCurtain({ origin, delay, onDone }: { origin: Point; delay: 
       }
       frame = requestAnimationFrame(draw);
     }
-    draw(performance.now());
     frame = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(frame);
   }, [origin, delay]);
