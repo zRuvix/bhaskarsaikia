@@ -6,6 +6,7 @@ import { doodleArt } from "../components/doodle-art";
 import { siteConfig } from "../config";
 import { LatestCommits } from "../components/latest-commits";
 import { ListeningStatus } from "../components/listening-status";
+import { DiscordPresence } from "../components/discord-presence";
 import { Preloader } from "../components/preloader";
 import { Profile } from "../components/profile";
 import { Projects } from "../components/projects";
@@ -22,6 +23,7 @@ export default function Home() {
         <Doodles art={art} />
         <Profile />
         <ListeningStatus />
+        <DiscordPresence />
         <Projects />
         <GithubActivity />
         <LatestCommits />

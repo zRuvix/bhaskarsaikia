@@ -8,6 +8,19 @@ export const siteConfig = {
     avatar: "/bhaskar-avatar.webp",
   },
 
+  socials: {
+    x: "bhaskarsaikia69",
+    // GitHub uses github.username below.
+  },
+
+  discord: {
+    // Lanyard-compatible presence API (decord.gg).
+    userId: "1452582810421559306",
+    api: "https://api.decord.gg/v1/users",
+    heading: "discord.",
+    pollMs: 30000,
+  },
+
   listening: {
     url: listenUrl,
     heading: "listening.",

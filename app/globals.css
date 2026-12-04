@@ -213,7 +213,7 @@ html::-webkit-scrollbar { display: none; }
   position: relative;
   z-index: 40;
 }
-[data-intro-phase="identity"] header :is(.identity p, button) {
+[data-intro-phase="identity"] header :is(.identity p, button, .socialLinks) {
   visibility: hidden;
 }
 [data-intro-phase="identity"] .identity p { position: absolute; }
@@ -685,3 +685,139 @@ html::-webkit-scrollbar { display: none; }
   .styleOptionMark { transition: transform 260ms cubic-bezier(.3, 1.7, .5, 1), opacity 160ms ease-out; }
   .starfield { animation: reveal-fade 1200ms ease-out both; }
 }
+
+/* Custom cursor: a dotted arrow pointer with a burst on click. */
+html.customCursor, html.customCursor * { cursor: none !important; }
+.cursorLayer { position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: 0; transition: opacity 200ms ease-out; }
+.cursorLayer[data-visible] { opacity: 1; }
+html:not(.customCursor) .cursorLayer { display: none; }
+.cursorArrow { position: fixed; top: 0; left: 0; will-change: transform; }
+.cursorArrow svg {
+  display: block;
+  /* The rounded arrow tip sits near (4,4) in the viewBox: put it on the hotspot. */
+  translate: -4px -4px;
+  overflow: visible;
+  transform-origin: 4px 4px;
+  transition: scale 260ms cubic-bezier(.3, 1.6, .5, 1), rotate 320ms cubic-bezier(.3, 1.6, .5, 1);
+}
+.cursorArrow path {
+  fill: var(--bg);
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--bg) 70%, transparent));
+}
+.cursorLayer[data-state="hover"] .cursorArrow svg { scale: 1.15; }
+.cursorLayer[data-state="grab"] .cursorArrow svg { scale: 1.1; rotate: -8deg; }
+.cursorLayer[data-pressed] .cursorArrow svg { scale: .82; transition-duration: 90ms; }
+.cursorRipple, .cursorSpark { position: fixed; pointer-events: none; }
+.cursorRipple { width: 64px; height: 64px; border: 2px solid var(--text); border-radius: 50%; }
+.cursorSpark { width: 6px; height: 2px; border-radius: 1px; background: var(--text); }
+
+/* Social links in the header, sized like the icon buttons beside them. */
+.socialLinks { display: flex; margin-right: -12px; }
+.socialLinks a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  color: var(--icon-muted);
+  border-radius: 10px;
+  transition: color 160ms ease-out;
+}
+.socialLinks svg { transition: transform 220ms cubic-bezier(.3, 1.6, .5, 1); }
+.socialLinks a:hover { color: var(--icon); }
+.socialLinks a:hover svg { transform: translateY(-2px); }
+.socialLinks a:active svg { transform: scale(.9); transition-duration: 70ms; }
+.socialLinks a:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+
+/* Discord presence */
+.discordJoin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--text);
+  font: 13px "Istok Web", sans-serif;
+  text-decoration: none;
+  background: color-mix(in srgb, var(--line) 60%, transparent);
+  transition: background-color 160ms ease-out;
+}
+.discordJoin:hover { background: var(--line); }
+.discordJoin:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.discordCard { display: grid; gap: 14px; }
+.discordProfile { display: flex; align-items: center; gap: 16px; }
+.discordAvatar { position: relative; flex: none; width: 64px; height: 64px; border-radius: 50%; }
+.discordAvatar > img:first-child { display: block; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.discordAvatar:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+.discordDecoration { position: absolute; inset: -10%; width: 120%; height: 120%; pointer-events: none; }
+.discordStatusDot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  background: #80848e;
+}
+[data-status="online"] { --status: #23a55a; }
+[data-status="idle"] { --status: #f0b232; }
+[data-status="dnd"] { --status: #f23f43; }
+[data-status="offline"] { --status: #80848e; }
+.discordStatusDot { background: var(--status); }
+.discordStatusDot[data-status="online"]::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--status);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .discordStatusDot[data-status="online"]::after { animation: discord-ping 2.4s cubic-bezier(.2, .8, .3, 1) infinite; }
+}
+@keyframes discord-ping { 0% { transform: scale(.8); opacity: .7; } 70%, 100% { transform: scale(1.9); opacity: 0; } }
+.discordIdentity { min-width: 0; }
+.discordIdentity h3 { font-size: 18px; line-height: 1.25; letter-spacing: -.02em; }
+.discordIdentity p { color: var(--muted); font: 13px "Istok Web", sans-serif; }
+.discordIdentity p span[data-status] { color: var(--status); }
+.discordCustom { margin-top: 2px; color: var(--text) !important; overflow-wrap: anywhere; }
+.discordCustom img { vertical-align: -3px; margin-right: 4px; }
+.discordActivity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--line) 40%, transparent);
+}
+@supports (corner-shape: squircle) { .discordActivity { corner-shape: squircle; border-radius: 28px; } }
+.discordActivityArt { position: relative; flex: none; width: 52px; height: 52px; }
+.discordActivityArt > img:first-child, .discordActivityFallback {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--line);
+  color: var(--icon-muted);
+}
+.discordActivitySmall {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--bg);
+}
+.discordActivityText { display: grid; min-width: 0; line-height: 1.35; font-size: 14px; }
+.discordActivityText small { color: var(--muted); font: 11.5px "Istok Web", sans-serif; text-transform: lowercase; }
+.discordActivityText strong { font-size: 15px; }
+.discordActivityText span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.discordElapsed { font: 12px "Istok Web", sans-serif; font-variant-numeric: tabular-nums; }
