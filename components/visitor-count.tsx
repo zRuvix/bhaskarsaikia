@@ -10,9 +10,11 @@ export function VisitorCount() {
     const controller = new AbortController();
     let id: string | null = null;
     try {
-      const key = "arex-visitor-id";
-      id = localStorage.getItem(key);
-      if (!id) {
+      const key = "portfolio-visitor-id";
+      // Keep IDs saved under the project's old name so returning visitors aren't recounted.
+      id = localStorage.getItem(key) ?? localStorage.getItem("arex-visitor-id");
+      if (id) localStorage.setItem(key, id);
+      else {
         const newId = crypto.randomUUID();
         localStorage.setItem(key, newId);
         id = newId;

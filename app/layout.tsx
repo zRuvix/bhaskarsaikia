@@ -22,14 +22,14 @@ export const metadata: Metadata = {
 const initializeAppearance = `
   document.documentElement.classList.add("js");
   var mode = ${JSON.stringify(siteConfig.theme.initial)};
-  try { mode = localStorage.getItem(${JSON.stringify(siteConfig.theme.storageKey)}) || mode; } catch {}
+  try { mode = localStorage.getItem(${JSON.stringify(siteConfig.theme.storageKey)}) || localStorage.getItem("arex-theme") || mode; } catch {}
   if (mode !== "light" && mode !== "dark") mode = "system";
   document.documentElement.dataset.themeMode = mode;
   document.documentElement.dataset.theme = mode === "system"
     ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
     : mode;
   var style = ${JSON.stringify(siteConfig.theme.initialStyle)};
-  try { style = localStorage.getItem(${JSON.stringify(siteConfig.theme.styleStorageKey)}) || style; } catch {}
+  try { style = localStorage.getItem(${JSON.stringify(siteConfig.theme.styleStorageKey)}) || localStorage.getItem("arex-style") || style; } catch {}
   document.documentElement.dataset.style = ["cosmic", "snow"].includes(style) ? style : "default";
 `;
 

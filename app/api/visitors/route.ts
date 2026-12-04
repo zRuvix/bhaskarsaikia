@@ -3,7 +3,10 @@ import Redis from "ioredis";
 export const runtime = "nodejs";
 
 let client: Redis | undefined;
-const key = "arex:portfolio:visitors";
+const key = "portfolio:visitors";
+// Visitors counted before the rename; merged into `key` once per server instance.
+const legacyKey = "arex:portfolio:visitors";
+let migrated = false;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 export async function POST(request: Request) {
@@ -23,6 +26,10 @@ export async function POST(request: Request) {
         });
         client.on("error", () => { /* Command failures are handled below. */ });
       }
+      if (!migrated) {
+        await client.sunionstore(key, key, legacyKey);
+        migrated = true;
+      }
       if (body.id) await client.sadd(key, body.id);
       const count = await client.scard(key);
       return Response.json({ count }, { headers: { "Cache-Control": "no-store" } });
@@ -37,6 +44,7 @@ export async function POST(request: Request) {
 
   // Set membership makes retries and repeat visits from the same browser idempotent.
   const commands = body.id ? [["SADD", key, body.id], ["SCARD", key]] : [["SCARD", key]];
+  if (!migrated) commands.unshift(["SUNIONSTORE", key, key, legacyKey]);
   try {
     const response = await fetch(`${url.replace(/\/$/, "")}/multi-exec`, {
       method: "POST",
@@ -50,6 +58,7 @@ export async function POST(request: Request) {
       const count = results.at(-1)?.result;
       if (results.length === commands.length && results.every((r: { error?: string }) => !r.error)
         && Number.isSafeInteger(count) && count >= 0) {
+        migrated = true;
         return Response.json({ count }, { headers: { "Cache-Control": "no-store" } });
       }
     }

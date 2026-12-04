@@ -117,10 +117,10 @@ export const siteConfig = {
   theme: {
     // "system" follows the visitor's OS setting. The toggle cycles system → light → dark.
     initial: "dark" satisfies "system" | "dark" | "light",
-    storageKey: "arex-theme",
+    storageKey: "portfolio-theme",
     // Visual style picked from the top-right dropdown.
     initialStyle: "default" satisfies "default" | "cosmic" | "snow",
-    styleStorageKey: "arex-style",
+    styleStorageKey: "portfolio-style",
   },
 
   icons: {

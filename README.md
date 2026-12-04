@@ -1,6 +1,6 @@
-# Arex
+# Personal Portfolio
 
-A personal portfolio built with Next.js, small enough to read in one sitting and easy to make your own.
+My personal portfolio, built with Next.js, small enough to read in one sitting and easy to make your own.
 
 ## Features
 
