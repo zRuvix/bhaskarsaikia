@@ -213,7 +213,11 @@ html::-webkit-scrollbar { display: none; }
   position: relative;
   z-index: 40;
 }
-[data-intro-phase="identity"] header :is(.identity p, button, .socialLinks) {
+[data-intro-phase="identity"] header :is(.identity p, button) {
+  visibility: hidden;
+}
+/* Social links stay out of the intro entirely and rise in with the page. */
+:is([data-intro-phase="pending"], [data-intro-phase="greetings"], [data-intro-phase="identity"], [data-intro-phase="flight"]) .socialLinks {
   visibility: hidden;
 }
 [data-intro-phase="identity"] .identity p { position: absolute; }
@@ -724,11 +728,8 @@ html:not(.customCursor) .cursorLayer { display: none; }
   height: 44px;
   color: var(--icon-muted);
   border-radius: 10px;
-  transition: color 160ms ease-out;
 }
 .socialLinks svg { transition: transform 220ms cubic-bezier(.3, 1.6, .5, 1); }
-.socialLinks a:hover { color: var(--icon); }
-.socialLinks a:hover svg { transform: translateY(-2px); }
 .socialLinks a:active svg { transform: scale(.9); transition-duration: 70ms; }
 .socialLinks a:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
 

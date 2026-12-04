@@ -13,7 +13,7 @@ export function Profile() {
           <h1><ProfileMark name /></h1>
           <p data-reveal="rise">{siteConfig.myInfo.role}</p>
         </div>
-        <nav className="socialLinks" aria-label="Social profiles">
+        <nav className="socialLinks" aria-label="Social profiles" data-reveal="rise">
           <a href={`https://x.com/${siteConfig.socials.x}`} target="_blank" rel="noreferrer" aria-label={`X (@${siteConfig.socials.x})`} title={`@${siteConfig.socials.x} on X`}>
             <XLogo />
           </a>
