@@ -68,10 +68,6 @@ Then swap the images in `public/` (avatar, `logos/`, `previews/`, `doodles/`) an
 
 Push to GitHub and import the repo on [Vercel](https://vercel.com). Add `REDIS_URL` (or the Upstash pair) and `GITHUB_TOKEN` in the project settings if you use them.
 
-## Contributing
-
-Issues and pull requests are welcome. For bigger changes, open an issue first so we can talk it through.
-
 ## License
 
 The code is [MIT](LICENSE) licensed. The avatar, project logos, previews, Open Graph image and doodles are not: replace them with your own.
