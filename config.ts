@@ -160,6 +160,8 @@ export const siteConfig = {
     ],
     greetingMs: 180,
     greetingGapMs: 135,
+    // On a slow connection words slow down toward this, paced by download progress.
+    greetingMaxMs: 900,
     identityHoldMs: 600,
     flightMs: 720,
     // The pixel curtain starts dissolving this long before the portrait lands.

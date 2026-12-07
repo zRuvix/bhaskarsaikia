@@ -5,6 +5,7 @@ import { MotionConfig } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { PixelCurtain, waveDelay, type Point } from "./pixel-curtain";
 import { startReveal } from "./reveal";
+import { collectPageAssets, createPreloader } from "./asset-preloader";
 
 const { intro, myInfo } = siteConfig;
 const { greetings } = intro;
@@ -20,6 +21,7 @@ export function ProfileMark({ name = false }: { name?: boolean }) {
 export function Preloader({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<Phase>("pending");
   const [step, setStep] = useState(0);
+  const [waiting, setWaiting] = useState(false);
   const [landing, setLanding] = useState<Point | null>(null);
   const content = useRef<HTMLDivElement>(null);
   const origin = useRef({ x: 0, y: 0 });
@@ -45,9 +47,13 @@ export function Preloader({ children }: { children: ReactNode }) {
     let cancelled = false;
     const sound = new Audio("/key-tap.wav");
     sound.volume = Math.min(1, siteConfig.sound.greetingVolume);
-    let assetsReady = false;
+    const count = greetings.length;
+    const loadStart = performance.now();
+    let fraction = 0;
+    let loadedAll = false;
+    let eta: number | null = null;
     let step = 0;
-    let started = performance.now();
+    let due = false;
     let timer: number;
     let blocked = false;
 
@@ -64,46 +70,86 @@ export function Preloader({ children }: { children: ReactNode }) {
       // A gesture unlocks playback for this greeting and subsequent ticks.
       tick();
     }
-    function schedule() {
-      const interval = Number.isFinite(sound.duration)
+    /** The quickest a word may change: one key tap plus a short gap. */
+    function fastest() {
+      return Number.isFinite(sound.duration)
         ? Math.ceil(sound.duration * 1000) + intro.greetingGapMs
         : intro.greetingMs;
+    }
+    /**
+     * Spread the projected download time over the words still to come, so a
+     * slow connection slows every word a little instead of stalling on one.
+     */
+    function dwell() {
+      if (loadedAll) return fastest();
+      const elapsed = performance.now() - loadStart;
+      const projected = fraction > .02 ? elapsed * (1 - fraction) / fraction : intro.greetingMaxMs * count;
+      eta = eta === null ? projected : eta * .6 + projected * .4;
+      return Math.min(intro.greetingMaxMs, Math.max(fastest(), eta / Math.max(1, count - step)));
+    }
+    /** Each word stands for an equal share of the assets; the last one waits for all of them. */
+    function open(next: number) {
+      return loadedAll || (next < count && fraction >= next / count);
+    }
+    function schedule() {
       clearTimeout(timer);
-      timer = window.setTimeout(advance, Math.max(0, started + interval - performance.now()));
+      due = false;
+      timer = window.setTimeout(() => { due = true; advance(); }, dwell());
     }
     function advance() {
-      step++;
-      if (step >= greetings.length && assetsReady) {
+      if (cancelled || !due) return;
+      const next = step + 1;
+      if (!open(next)) {
+        setWaiting(true);
+        return;
+      }
+      setWaiting(false);
+      if (next >= count) {
         setPhase("identity");
         return;
       }
-      started = performance.now();
+      step = next;
       setStep(step);
       tick();
       schedule();
     }
-    sound.addEventListener("loadedmetadata", schedule);
+
+    const preloader = createPreloader(progress => {
+      fraction = progress.fraction;
+      advance();
+    });
+    preloader.addFonts();
+    preloader.addUrls([
+      myInfo.avatar,
+      "/key-tap.wav",
+      "/earth-surface.webp",
+      ...siteConfig.projects.flatMap(project => [project.logo, project.preview]),
+    ]);
+    // Doodles and other client-placed art appear after the first layout pass.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        if (content.current) preloader.addUrls(collectPageAssets(content.current));
+        preloader.seal();
+      });
+    });
+    void preloader.done.then(() => {
+      loadedAll = true;
+      advance();
+    });
+    const capTimer = window.setTimeout(() => {
+      loadedAll = true;
+      advance();
+    }, intro.preloadTimeoutMs);
+
     document.addEventListener("click", unlock);
     document.addEventListener("keydown", unlock);
     tick();
     schedule();
-    const capTimer = window.setTimeout(() => { assetsReady = true; }, intro.preloadTimeoutMs);
-    const portrait = new Image();
-    portrait.src = myInfo.avatar;
-    const assets = Promise.allSettled([
-      portrait.decode(),
-      document.fonts.load('400 26px "Nunito"'),
-      document.fonts.load('700 58px "Tangerine"'),
-      document.fonts.load('400 13px "Istok Web"'),
-    ]);
-    assets.then(() => {
-      if (!cancelled) assetsReady = true;
-    });
     return () => {
       cancelled = true;
+      cancelAnimationFrame(frame);
       clearTimeout(timer);
       clearTimeout(capTimer);
-      sound.removeEventListener("loadedmetadata", schedule);
       document.removeEventListener("click", unlock);
       document.removeEventListener("keydown", unlock);
       sound.pause();
@@ -220,8 +266,8 @@ export function Preloader({ children }: { children: ReactNode }) {
   }, [phase, dissolveDelay]);
   useEffect(() => () => stopReveal.current?.(), []);
 
-  const index = step % Math.max(1, greetings.length);
-  const previous = step > 0 ? (step - 1) % greetings.length : null;
+  const index = Math.min(step, greetings.length - 1);
+  const previous = step > 0 ? index - 1 : null;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -231,6 +277,7 @@ export function Preloader({ children }: { children: ReactNode }) {
       )}
       {(phase === "greetings" || phase === "identity") && greetings.length > 0 && (
         <div className="introGreeting" aria-hidden="true" data-leaving={phase === "identity" ? "" : undefined}
+          data-waiting={waiting && phase === "greetings" ? "" : undefined}
           style={{ "--step": step } as CSSProperties}>
           <span className="greetingMark" />
           <span className="greetingWords">
