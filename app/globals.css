@@ -782,35 +782,6 @@ html::-webkit-scrollbar { display: none; }
   .starfield { animation: reveal-fade 1200ms ease-out both; }
 }
 
-/* Custom cursor: a dotted arrow pointer with a burst on click. */
-html.customCursor, html.customCursor * { cursor: none !important; }
-.cursorLayer { position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: 0; transition: opacity 200ms ease-out; }
-.cursorLayer[data-visible] { opacity: 1; }
-html:not(.customCursor) .cursorLayer { display: none; }
-.cursorArrow { position: fixed; top: 0; left: 0; will-change: transform; }
-.cursorArrow svg {
-  display: block;
-  /* The rounded arrow tip sits near (4,4) in the viewBox: put it on the hotspot. */
-  translate: -4px -4px;
-  overflow: visible;
-  transform-origin: 4px 4px;
-  transition: scale 260ms cubic-bezier(.3, 1.6, .5, 1), rotate 320ms cubic-bezier(.3, 1.6, .5, 1);
-}
-.cursorArrow path {
-  fill: var(--bg);
-  stroke: var(--text);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--bg) 70%, transparent));
-}
-.cursorLayer[data-state="hover"] .cursorArrow svg { scale: 1.15; }
-.cursorLayer[data-state="grab"] .cursorArrow svg { scale: 1.1; rotate: -8deg; }
-.cursorLayer[data-pressed] .cursorArrow svg { scale: .82; transition-duration: 90ms; }
-.cursorRipple, .cursorSpark { position: fixed; pointer-events: none; }
-.cursorRipple { width: 64px; height: 64px; border: 2px solid var(--text); border-radius: 50%; }
-.cursorSpark { width: 6px; height: 2px; border-radius: 1px; background: var(--text); }
-
 /* Social links in the header, sized like the icon buttons beside them. */
 .socialLinks { display: flex; margin-right: -12px; }
 .socialLinks a {

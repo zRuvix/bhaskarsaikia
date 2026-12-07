@@ -12,7 +12,7 @@ My personal portfolio, built with Next.js, small enough to read in one sitting a
 - **Projects** in a list or grid, with hover previews
 - **Themes**: system, light and dark, plus default, cosmic (starfield) and snow styles
 - **Doodles** you can pick up and throw around
-- **Custom cursor** with a click burst, and soft click sounds
+- Soft click sounds
 - **Visitor counter** backed by Redis
 - Respects `prefers-reduced-motion` throughout
 
