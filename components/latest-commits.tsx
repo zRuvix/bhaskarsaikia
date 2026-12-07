@@ -105,5 +105,5 @@ export async function LatestCommits() {
 }
 
 function CommitRow({ url, children }: { url: string | null; children: ReactNode }) {
-  return url ? <a className="commitRow" href={url}>{children}</a> : <div className="commitRow">{children}</div>;
+  return url ? <a className="commitRow" href={url} target="_blank" rel="noreferrer">{children}</a> : <div className="commitRow">{children}</div>;
 }

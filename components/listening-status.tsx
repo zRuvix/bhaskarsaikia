@@ -25,7 +25,7 @@ function ListeningPhoto({ artwork, avatar, title }: { artwork?: string | null; a
   const [failed, setFailed] = useState<string[]>([]);
   const photo = [artwork, avatar].find(url => url && !failed.includes(url));
   return (
-    <a className="trackCoverLink" href={siteConfig.listening.url} aria-label="Open listen.lat">
+    <a className="trackCoverLink" href={siteConfig.listening.url} target="_blank" rel="noreferrer" aria-label="Open listen.lat">
       <img className={photo ? "trackCover" : "trackCover fallback"} width={84} height={84}
         src={photo || "/logos/listen.svg"} referrerPolicy="no-referrer"
         alt={photo && photo === artwork ? `Cover art for ${title}` : ""}
@@ -56,7 +56,7 @@ function TrackCard({ track, avatar }: { track: Track; avatar: string | null }) {
           <StatusIcon {...siteConfig.icons} size={16} />
           <span>{track.playing ? "Playing" : "Paused"} on listen.lat{track.inRoom && " · In a room"}</span>
         </div>
-        <h3>{track.spotifyUrl ? <a href={track.spotifyUrl} data-kubai-trigger="">
+        <h3>{track.spotifyUrl ? <a href={track.spotifyUrl} target="_blank" rel="noreferrer" data-kubai-trigger="">
           {track.title}<ArrowUpRight {...siteConfig.icons} size={14} trigger="parent" />
         </a> : track.title}</h3>
         <p className="trackArtist">{track.artist}</p>

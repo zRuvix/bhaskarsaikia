@@ -24,7 +24,44 @@ body {
   font: 16px/1.6 "Nunito", sans-serif;
 }
 body { overflow-x: clip; }
-main { position: relative; max-width: 676px; margin: auto; padding: clamp(48px, 10vh, 90px) 24px 0; }
+main { position: relative; max-width: 676px; margin: auto; padding: clamp(48px, 6vh, 64px) 24px 0; }
+.pixelObservatory {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 4;
+  margin-bottom: clamp(18px, 4vw, 28px);
+  overflow: hidden;
+  pointer-events: none;
+}
+.pixelObservatory::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--text);
+  mask: url("/pixel-observatory.png") center / contain no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shootingStar {
+    position: absolute;
+    top: 5%;
+    left: 20%;
+    font-size: .56818cqw; /* One column of the 176-column landscape. */
+    width: .8em;
+    height: .8em;
+    border-radius: .18em;
+    color: var(--text);
+    background: currentColor;
+    box-shadow: -1em -1em 0 var(--muted), -2em -1em 0 var(--icon-muted), -3em -2em 0 var(--line);
+    opacity: 0;
+  }
+  [data-revealed] > .shootingStar { animation: observatory-meteor 9s steps(1) 1.5s infinite; }
+}
+@keyframes observatory-meteor {
+  0% { opacity: 0; transform: translate(0, 0); }
+  2% { opacity: .9; transform: translate(0, 0); animation-timing-function: steps(14); }
+  10% { opacity: .4; transform: translate(14em, 7em); }
+  11%, 100% { opacity: 0; }
+}
 header, .sectionHeading, .projectHeading { display: flex; align-items: center; gap: 16px; }
 .identity { flex: 1; }
 .visitorCount { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }

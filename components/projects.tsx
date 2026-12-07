@@ -85,7 +85,7 @@ export function Projects() {
             <article key={project.id} data-reveal="line" data-extra={index >= projectSection.initialCount ? "" : undefined} style={{ "--project-transition": `project-${index}` } as CSSProperties}>
               <div className="projectHeading">
                 <h3>
-                  <a className="projectLink" href={project.url} data-kubai-trigger="">
+                  <a className="projectLink" href={project.url} target="_blank" rel="noreferrer" data-kubai-trigger="">
                     <img className="projectLogo" src={project.logo} width={24} height={24} alt="" />
                     {project.title}
                   </a>

@@ -32,7 +32,7 @@ export default function Home() {
           <VisitorCount />
           {art.length > 0 && credit.text && (
             <p className="doodleCredit">
-              {credit.url ? <a href={credit.url}>{credit.text}</a> : credit.text}
+              {credit.url ? <a href={credit.url} target="_blank" rel="noreferrer">{credit.text}</a> : credit.text}
             </p>
           )}
           <PixelEarth />

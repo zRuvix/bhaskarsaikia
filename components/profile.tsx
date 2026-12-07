@@ -7,6 +7,9 @@ import { GithubLogo, XLogo } from "./brand-icons";
 export function Profile() {
   return (
     <>
+      <div className="pixelObservatory" aria-hidden="true" data-reveal="rise">
+        <span className="shootingStar" />
+      </div>
       <header>
         <ProfileMark />
         <div className="identity">

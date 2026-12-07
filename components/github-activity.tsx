@@ -28,7 +28,7 @@ export async function GithubActivity() {
     <section aria-labelledby="github-activity">
       <div className="sectionHeading">
         <h2 id="github-activity" data-reveal="ink">{heading}</h2>
-        <a className="githubProfile" data-reveal="rise" href={`https://github.com/${username}`}>@{username}</a>
+        <a className="githubProfile" data-reveal="rise" href={`https://github.com/${username}`} target="_blank" rel="noreferrer">@{username}</a>
       </div>
       {days.length ? <ActivityChart days={days} /> : <p data-reveal="rise">GitHub activity is currently unavailable.</p>}
     </section>
