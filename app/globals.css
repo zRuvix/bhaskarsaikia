@@ -482,14 +482,15 @@ html::-webkit-scrollbar { display: none; }
 
 .commitLog { position: relative; margin: 0; padding: 4px 0 0; list-style: none; }
 /* The rail runs between the first and last node. */
-.commitLog::before {
+.commitLog li { position: relative; }
+.commitLog li:not(:last-child)::before {
   content: "";
   position: absolute;
-  top: 22px;
-  bottom: 30px;
-  left: 4.5px;
-  width: 1px;
-  background: var(--line);
+  top: 24px;
+  height: 100%;
+  left: 4px;
+  width: 4px;
+  background: color-mix(in srgb, var(--icon-muted) 70%, var(--line));
   transform-origin: top;
 }
 .commitRow {
@@ -504,14 +505,13 @@ html::-webkit-scrollbar { display: none; }
 .commitRow:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
 .commitNode {
   flex: none;
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   margin-top: 8px;
-  border: 1px solid var(--muted);
-  background: var(--bg);
-  border-radius: 2px;
+  background: var(--icon-muted);
+  border-radius: 50%;
 }
-.commitLog li:first-child .commitNode { background: var(--text); border-color: var(--text); }
+.commitLog li:first-child .commitNode { background: var(--text); }
 .commitBody { display: grid; gap: 2px; min-width: 0; }
 .commitMessage { line-height: 1.45; text-wrap: pretty; overflow-wrap: anywhere; }
 .commitType {
@@ -530,15 +530,14 @@ html::-webkit-scrollbar { display: none; }
 .commitRepo svg { color: var(--icon-muted); }
 .commitMeta code { font: 12px ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .02em; }
 @media (prefers-reduced-motion: no-preference) {
-  .commitNode { transition: transform 300ms cubic-bezier(.3, 1.7, .5, 1), background-color 160ms ease-out, border-color 160ms ease-out; }
+  .commitNode { transition: transform 200ms var(--ui-ease), background-color 160ms ease-out; }
   .commitMessage { transition: transform 260ms cubic-bezier(.2, .8, .25, 1); }
-  .commitRow:is(:hover, :focus-visible) .commitNode { transform: rotate(45deg) scale(1.1); background: var(--text); border-color: var(--text); }
+  .commitRow:is(:hover, :focus-visible) .commitNode { transform: scale(1.1); background: var(--text); }
   .commitRow:is(:hover, :focus-visible) .commitMessage { transform: translateX(3px); }
-  .commitRow:active .commitNode { transform: rotate(45deg) scale(.85); transition-duration: 80ms; }
+  .commitRow:active .commitNode { transform: scale(.9); transition-duration: 80ms; }
 
-  .js [data-reveal="rail"]:not([data-revealed])::before,
   .js [data-reveal="commit"]:not([data-revealed]) { opacity: 0; }
-  [data-revealed][data-reveal="rail"]::before {
+  .commitLog li[data-revealed]:not(:last-child)::before {
     animation: reveal-rail 1000ms cubic-bezier(.65, 0, .2, 1) calc(var(--reveal-delay, 0ms) + 80ms) backwards;
   }
   [data-revealed][data-reveal="commit"] .commitBody {
@@ -549,7 +548,7 @@ html::-webkit-scrollbar { display: none; }
   }
 }
 @keyframes reveal-rail { from { transform: scaleY(0); } }
-@keyframes reveal-node { from { opacity: 0; transform: rotate(-135deg) scale(0); } }
+@keyframes reveal-node { from { opacity: 0; transform: scale(.5); } }
 
 /* Above the page content, so a doodle dropped over a section can still be picked up. */
 .doodles { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
