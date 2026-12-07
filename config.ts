@@ -89,6 +89,15 @@ export const siteConfig = {
       medium: "Developer tool",
       description: "Track token usage, estimated API costs, and subscription limits for AI coding agents in your terminal or on your desktop.",
     },
+    {
+      id: "arcbar",
+      preview: "/previews/arcbar.webp",
+      logo: "/logos/arcbar.webp",
+      title: "ArcBar",
+      url: "https://github.com/zRuvix/ArcBar",
+      medium: "Desktop app",
+      description: "A glass dock for Windows that keeps your apps, system controls, and widgets within reach.",
+    },
   ],
 
   projectSection: {
@@ -100,7 +109,7 @@ export const siteConfig = {
     language: "en",
     titleSuffix: "Design & development",
     awayTitle: "Come back 👋",
-    description: "Explore Bhaskar’s design and development portfolio, featuring Imaginry, What Did You Make?, listen.lat, Motions.top, and Genkai.",
+    description: "Explore Bhaskar’s design and development portfolio, featuring Imaginry, What Did You Make?, listen.lat, Motions.top, Genkai, and ArcBar.",
   },
 
   sound: {
