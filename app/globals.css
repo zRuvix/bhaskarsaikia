@@ -29,7 +29,6 @@ main { position: relative; max-width: 676px; margin: auto; padding: clamp(48px, 
   position: relative;
   container-type: inline-size;
   aspect-ratio: 4;
-  margin-bottom: clamp(18px, 4vw, 28px);
   overflow: hidden;
   pointer-events: none;
 }
@@ -72,6 +71,9 @@ h1 { font-size: 26px; line-height: 1.2; letter-spacing: -.04em; }
 .profileAvatar {
   width: 60px;
   height: 60px;
+  align-self: flex-start;
+  translate: 0 -50%;
+  position: relative;
   display: block;
   flex-shrink: 0;
   overflow: hidden;
@@ -275,6 +277,7 @@ html::-webkit-scrollbar { display: none; }
   visibility: hidden;
 }
 [data-intro-phase="identity"] .identity p { position: absolute; }
+[data-intro-phase="identity"] h1 { translate: 0 -30px; }
 [data-intro-phase="identity"] header {
   transform: translate(var(--travel-x, 0px), var(--travel-y, 0px));
 }
