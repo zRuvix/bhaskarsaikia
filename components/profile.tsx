@@ -8,6 +8,7 @@ export function Profile() {
   return (
     <>
       <div className="pixelObservatory" aria-hidden="true" data-reveal="rise">
+        <span className="headerStars" />
         <span className="shootingStar" />
       </div>
       <header>

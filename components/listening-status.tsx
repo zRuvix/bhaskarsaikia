@@ -45,7 +45,6 @@ function TrackCard({ track, avatar }: { track: Track; avatar: string | null }) {
     return () => clearInterval(timer);
   }, [track]);
 
-  const StatusIcon = track.playing ? Headphones : Pause;
   const elapsed = track.playing ? Math.max(0, now - track.receivedAt) : 0;
   const position = Math.min(track.duration, track.position + elapsed);
   return (
@@ -53,7 +52,9 @@ function TrackCard({ track, avatar }: { track: Track; avatar: string | null }) {
       <ListeningPhoto key={track.artwork} artwork={track.artwork} avatar={avatar} title={track.title} />
       <div className="trackDetails" key={`${track.title}|${track.artist}`}>
         <div className="trackStatus">
-          <StatusIcon {...siteConfig.icons} size={16} />
+          {track.playing ? (
+            <span className="playbackMeter" aria-hidden="true"><i /><i /><i /></span>
+          ) : <Pause {...siteConfig.icons} size={16} />}
           <span>{track.playing ? "Playing" : "Paused"} on listen.lat{track.inRoom && " · In a room"}</span>
         </div>
         <h3>{track.spotifyUrl ? <a href={track.spotifyUrl} target="_blank" rel="noreferrer" data-kubai-trigger="">

@@ -54,7 +54,24 @@ main { position: relative; max-width: 676px; margin: auto; padding: clamp(48px, 
     opacity: 0;
   }
   [data-revealed] > .shootingStar { animation: observatory-meteor 9s steps(1) 1.5s infinite; }
+  /* Overlay two existing stars on the artwork's 176-column grid. */
+  .headerStars { font-size: .56818cqw; }
+  .headerStars::before, .headerStars::after {
+    content: "";
+    position: absolute;
+    width: .8em;
+    height: .8em;
+    background: var(--text);
+    color: var(--text);
+    box-shadow: 1em 0, -1em 0, 0 1em, 0 -1em;
+    opacity: 0;
+  }
+  .headerStars::before { left: 32.1em; top: 10.1em; }
+  .headerStars::after { left: 142.1em; top: 8.1em; }
+  [data-revealed] > .headerStars::before { animation: star-glint 7s ease-in-out infinite; }
+  [data-revealed] > .headerStars::after { animation: star-glint 9s ease-in-out 2s infinite; }
 }
+@keyframes star-glint { 0%, 24%, 100% { opacity: 0; } 12% { opacity: .65; } }
 @keyframes observatory-meteor {
   0% { opacity: 0; transform: translate(0, 0); }
   2% { opacity: .9; transform: translate(0, 0); animation-timing-function: steps(14); }
@@ -109,6 +126,16 @@ h1 { font-size: 26px; line-height: 1.2; letter-spacing: -.04em; }
 .trackDetails { flex: 1; min-width: 0; text-align: center; overflow-wrap: anywhere; }
 .trackStatus, .trackTimes { font: 12px "Istok Web", sans-serif; color: var(--muted); }
 .trackStatus { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.playbackMeter { width: 16px; height: 14px; display: inline-flex; align-items: end; justify-content: center; gap: 2px; color: var(--icon-muted); }
+.playbackMeter i { width: 2px; height: 75%; background: currentColor; transform-origin: bottom; }
+.playbackMeter i:nth-child(2) { height: 100%; }
+.playbackMeter i:nth-child(3) { height: 60%; }
+@media (prefers-reduced-motion: no-preference) {
+  .playbackMeter i { animation: meter-beat 650ms ease-in-out infinite alternate; }
+  .playbackMeter i:nth-child(2) { animation-delay: -380ms; }
+  .playbackMeter i:nth-child(3) { animation-duration: 480ms; }
+}
+@keyframes meter-beat { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
 .listeningCard > .trackStatus { flex: 1; }
 .trackStatus svg, .trackDetails a svg { flex: none; color: var(--icon-muted); filter: grayscale(1); }
 .trackDetails h3 { margin: 4px 0 1px; font-size: 18px; line-height: 1.25; letter-spacing: -.02em; }
@@ -791,8 +818,15 @@ html:not(.customCursor) .cursorLayer { display: none; }
   color: var(--icon-muted);
   border-radius: 10px;
 }
-.socialLinks svg { transition: transform 220ms cubic-bezier(.3, 1.6, .5, 1); }
-.socialLinks a:active svg { transform: scale(.9); transition-duration: 70ms; }
+.socialLinks a:is(:hover, :focus-visible) { color: var(--text); }
+@media (prefers-reduced-motion: no-preference) {
+  .socialLinks svg { transition: transform 220ms cubic-bezier(.3, 1.6, .5, 1); }
+  .socialLinks a:focus-visible svg { transform: translateY(-2px); }
+  @media (hover: hover) {
+    .socialLinks a:hover svg { transform: translateY(-2px); }
+  }
+  .socialLinks a:active svg { transform: scale(.9); transition-duration: 70ms; }
+}
 .socialLinks a:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
 
 /* Discord presence */
