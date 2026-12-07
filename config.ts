@@ -112,6 +112,8 @@ export const siteConfig = {
   projectSection: {
     heading: "projects.",
     defaultView: "list" satisfies "list" | "grid",
+    // Projects shown before "Show all"; the rest appear on request.
+    initialCount: 4,
   },
 
   site: {
