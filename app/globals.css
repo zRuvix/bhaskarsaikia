@@ -166,21 +166,19 @@ h3 { font-size: 17px; line-height: 1.4; }
 }
 .projectHeading span { font: 13px "Istok Web", sans-serif; }
 button.projectsMore {
-  display: inline-flex;
+  display: flex;
   width: auto;
   height: auto;
   gap: 6px;
-  margin-top: 16px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  color: var(--text);
+  margin: 14px 0 0 auto;
+  padding: 4px 0;
+  color: var(--muted);
   font: 13px "Istok Web", sans-serif;
-  background: color-mix(in srgb, var(--line) 60%, transparent);
-  transition: background-color 160ms ease-out, transform 160ms cubic-bezier(.2,.8,.25,1);
+  transition: color 160ms ease-out, transform 160ms cubic-bezier(.2,.8,.25,1);
 }
-.projectsMore:hover { background: var(--line); }
+.projectsMore:hover { color: var(--text); }
 .projectsMore:active { transform: scale(.97); transition-duration: 65ms; }
-.projectsMore:focus-visible { outline-offset: 2px; border-radius: 999px; }
+.projectsMore:focus-visible { outline-offset: 3px; border-radius: 4px; }
 .projectsMore:disabled { cursor: default; }
 .projectsMore svg { filter: none; transition: transform 320ms cubic-bezier(.3, 1.5, .5, 1); }
 .projectsMore[aria-expanded="true"] svg { transform: rotate(180deg); }
