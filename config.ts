@@ -98,6 +98,15 @@ export const siteConfig = {
       medium: "Desktop app",
       description: "A glass dock for Windows that keeps your apps, system controls, and widgets within reach.",
     },
+    {
+      id: "kommit",
+      preview: "/previews/kommit.webp",
+      logo: "/logos/kommit.webp",
+      title: "Kommit",
+      url: "https://github.com/zRuvix/Kommit",
+      medium: "Developer tool",
+      description: "Turns the changes from a coding session into grouped Git commits, with a desktop app and CLI.",
+    },
   ],
 
   projectSection: {
@@ -109,7 +118,7 @@ export const siteConfig = {
     language: "en",
     titleSuffix: "Design & development",
     awayTitle: "Come back 👋",
-    description: "Explore Bhaskar’s design and development portfolio, featuring Imaginry, What Did You Make?, listen.lat, Motions.top, Genkai, and ArcBar.",
+    description: "Explore Bhaskar’s design and development portfolio, featuring Imaginry, What Did You Make?, listen.lat, Motions.top, Genkai, ArcBar, and Kommit.",
   },
 
   sound: {
