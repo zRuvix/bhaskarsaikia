@@ -151,7 +151,6 @@ export const siteConfig = {
     greetings: [
       { lang: "en", text: "Hello" },
       { lang: "fr", text: "Bonjour" },
-      { lang: "hi", text: "स्वागत है" },
       { lang: "hi", text: "नमस्कार" },
       { lang: "it", text: "Ciao" },
       { lang: "pt", text: "Olá" },
