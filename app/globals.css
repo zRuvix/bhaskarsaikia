@@ -144,11 +144,7 @@ h1 { font-size: 26px; line-height: 1.2; letter-spacing: -.04em; }
 .trackDetails a:hover { text-decoration-color: currentColor; }
 .trackArtist { color: var(--muted); font-size: 14px; }
 .trackTimeline { max-width: 336px; margin: 10px auto 0; }
-.trackBar {
-  height: 3px;
-  background: var(--line);
-  mask-image: repeating-linear-gradient(to right, #000 0 3px, transparent 3px 5px);
-}
+.trackBar { height: 3px; overflow: hidden; border-radius: 4px; background: var(--line); }
 .trackBar span { display: block; height: 100%; background: var(--text); transform-origin: left; }
 .trackTimes { display: flex; justify-content: space-between; margin-top: 4px; font-variant-numeric: tabular-nums; }
 section { margin-top: 54px; }
@@ -466,9 +462,9 @@ html::-webkit-scrollbar { display: none; }
 .calendarViewport::-webkit-scrollbar { display: none; }
 .activityDay {
   width: 100%; height: 100%; border-radius: 0;
+  --pixel-ink: var(--line);
 }
-.activityTile { display: grid; place-items: center; --pixel-ink: var(--line); }
-.activityTile::before {
+.activityDay::before {
   content: "";
   width: 2px; height: 2px;
   background: var(--pixel-ink);
@@ -479,23 +475,15 @@ html::-webkit-scrollbar { display: none; }
     0 -3px var(--edges, var(--line)), 0 3px var(--edges, var(--line)),
     -3px 0 var(--edges, var(--line)), 3px 0 var(--edges, var(--line));
 }
-.activityTile[data-level="1"] { --pixel-ink: var(--muted); }
-.activityTile:is([data-level="2"], [data-level="3"], [data-level="4"]) {
+.activityDay[data-level="1"] { --pixel-ink: var(--muted); }
+.activityDay:is([data-level="2"], [data-level="3"], [data-level="4"]) {
   --pixel-ink: var(--text); --diagonal: var(--pixel-ink);
 }
-.activityTile:is([data-level="3"], [data-level="4"]) { --corners: var(--pixel-ink); }
-.activityTile[data-level="4"] { --edges: var(--pixel-ink); }
-.activityDay[aria-pressed="true"] {
-  --marker: linear-gradient(var(--text), var(--text));
-  background: var(--marker) top left, var(--marker) top right, var(--marker) bottom left, var(--marker) bottom right;
-  background-repeat: no-repeat;
-  background-size: 2px 2px;
-}
-.activityDay:focus-visible { outline: 1px solid var(--text); outline-offset: -1px; border-radius: 0; }
-.activityReadout { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font: 13px "Istok Web", sans-serif; color: var(--muted); }
-.activityCount::before { content: "·"; margin-right: 8px; }
-.activityScale { display: inline-flex; gap: 4px; align-items: center; margin-inline-start: auto; font-size: 11px; }
-.activityScale .activityTile { width: 9px; height: 10px; }
+.activityDay:is([data-level="3"], [data-level="4"]) { --corners: var(--pixel-ink); }
+.activityDay[data-level="4"] { --edges: var(--pixel-ink); }
+.activityDay:is([aria-pressed="true"], :focus-visible) { outline: 1px solid var(--text); outline-offset: -1px; border-radius: 0; }
+.activityReadout { display: flex; gap: 8px; align-items: baseline; font: 13px "Istok Web", sans-serif; color: var(--muted); }
+.activityReadout span::before { content: "·"; margin-right: 8px; }
 @media (max-width: 620px) {
   .activityCalendar { --cell-min: 12px; --cell-height: 12px; --cell-gap: 3px; }
 }
