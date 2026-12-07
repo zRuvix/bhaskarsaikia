@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 
 export type ActivityDay = { date: string; count: number };
 const dateLabel = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -19,11 +19,9 @@ export function ActivityChart({ days }: { days: ActivityDay[] }) {
     return { ...item, date, column, row: date.getUTCDay() + 2 };
   });
   const columns = cells[cells.length - 1].column;
+  const labelSpan = Math.min(3, columns);
+  const lastLabelColumn = columns - labelSpan + 1;
   const day = days[selected];
-
-  useEffect(() => {
-    if (field.current) field.current.scrollLeft = field.current.scrollWidth;
-  }, [columns]);
 
   function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const moves: Record<string, number> = {
@@ -57,8 +55,11 @@ export function ActivityChart({ days }: { days: ActivityDay[] }) {
                 onFocus={() => setSelected(index)} onClick={() => setSelected(index)}
                 onKeyDown={event => navigate(event, index)} />
             ))}
-            {cells.filter(({ date, column }) => date.getUTCDate() === 1 && column <= columns - 2)
-              .map(({ date, column }) => <small key={column} style={{ gridColumn: `${column} / span 3`, gridRow: 1 }}>
+            {cells.filter(({ date }) => date.getUTCDate() === 1)
+              .map(({ date, column }) => <small key={column} style={{
+                gridColumn: `${Math.min(column, lastLabelColumn)} / span ${labelSpan}`, gridRow: 1,
+                textAlign: column > lastLabelColumn ? "right" : "left",
+              }}>
                 {monthLabel.format(date)}
               </small>)}
           </div>

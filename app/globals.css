@@ -460,7 +460,9 @@ html::-webkit-scrollbar { display: none; }
 .calendarWeekdays span, .calendarGrid small {
   align-self: center; font: 10px/1 "Istok Web", sans-serif; color: var(--muted);
 }
-.calendarViewport { overflow-x: auto; scrollbar-width: none; }
+/* Anchor the scroll origin at the newest week while the grid reads left to right. */
+.calendarViewport { display: flex; flex-direction: row-reverse; overflow-x: auto; scrollbar-width: none; }
+.calendarGrid { flex: 1 0 auto; }
 .calendarViewport::-webkit-scrollbar { display: none; }
 .activityDay {
   width: 100%; max-width: var(--cell-height); height: 100%; border-radius: 3px;
