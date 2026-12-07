@@ -48,7 +48,7 @@ export function ActivityChart({ days }: { days: ActivityDay[] }) {
         <div ref={field} className="calendarViewport" role="group" aria-label="Daily GitHub contributions">
           <div className="calendarGrid" style={{ gridTemplateColumns: `repeat(${columns}, minmax(var(--cell-min), 1fr))` }}>
             {cells.map(({ date, column, row, count }, index) => (
-              <button key={days[index].date} type="button" className="activityDay" data-day={index}
+              <button key={days[index].date} type="button" className="activityDay activityTile" data-day={index}
                 data-level={Math.ceil(4 * Math.sqrt(count / peak))}
                 aria-pressed={selected === index} tabIndex={selected === index ? 0 : -1}
                 aria-label={`${dateLabel.format(date)}, ${count} contribution${count === 1 ? "" : "s"}`}
@@ -65,7 +65,13 @@ export function ActivityChart({ days }: { days: ActivityDay[] }) {
         </div>
       </div>
       <div className="activityReadout" data-reveal="rise"><time dateTime={day.date}>{dateLabel.format(new Date(day.date))}</time>
-        <span>{day.count} contribution{day.count === 1 ? "" : "s"}</span></div>
+        <span className="activityCount">{day.count} contribution{day.count === 1 ? "" : "s"}</span>
+        <div className="activityScale" role="img" aria-label="Brighter, denser tiles indicate more contributions">
+          Less
+          {[0, 1, 2, 3, 4].map(level => <span key={level} className="activityTile" data-level={level} />)}
+          More
+        </div>
+      </div>
     </div>
   );
 }
