@@ -1,5 +1,5 @@
 "use client";
-import { siteConfig } from "../config";
+import { siteConfig, type StuffItem } from "../config";
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Grid, List } from "kubai-icons-react";
@@ -32,7 +32,32 @@ function settle(event: PointerEvent<HTMLElement>) {
   event.currentTarget.style.removeProperty("--ry");
 }
 
-function CopyCode({ code }: { code: string }) {
+const day = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const formatDay = (value: string) => day.format(new Date(`${value}T00:00:00Z`));
+
+/** Expired when marked so or past its end date; working only when you've confirmed it. */
+function offerState(item: StuffItem) {
+  const today = new Date().toISOString().slice(0, 10);
+  if (item.status === "expired" || (item.expires && item.expires < today)) return "expired";
+  return item.status === "working" ? "working" : "unchecked";
+}
+
+function OfferMarks({ item }: { item: StuffItem }) {
+  const state = offerState(item);
+  const marks = [
+    state === "working" && <span key="state" className="stuffMark" data-state="working">
+      <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.8"
+        strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 6.3 5 8.6 9.5 3.6" /></svg>
+      Working
+    </span>,
+    state === "expired" && <span key="state" className="stuffMark" data-state="expired">Expired</span>,
+    item.checked && state !== "expired" && <span key="checked">Checked {formatDay(item.checked)}</span>,
+    item.expires && state !== "expired" && <span key="ends">Ends {formatDay(item.expires)}</span>,
+  ].filter(Boolean);
+  return marks.length ? <span className="stuffMarks">{marks}</span> : null;
+}
+
+function CopyCode({ code, disabled }: { code: string; disabled?: boolean }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef(0);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -58,9 +83,10 @@ function CopyCode({ code }: { code: string }) {
   }
 
   return (
-    <button type="button" className="stuffCode" onClick={copy} aria-label={`Copy code ${code}`}>
+    <button type="button" className="stuffCode" onClick={copy} disabled={disabled}
+      aria-label={disabled ? `Code ${code}, expired` : `Copy code ${code}`}>
       <code>{code}</code>
-      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+      <span aria-live="polite">{disabled ? "Expired" : copied ? "Copied" : "Copy"}</span>
     </button>
   );
 }
@@ -107,7 +133,7 @@ export function StuffsList() {
       <ul className="stuffsGrid" data-view={view}>
         {shown.map(item => (
           <li key={item.id} data-reveal="rise" style={{ "--stuff-transition": `stuff-${item.id}` } as CSSProperties}>
-            <div className="stuffCard" onPointerMove={view === "grid" ? tilt : undefined} onPointerLeave={settle}>
+            <div className="stuffCard" data-state={offerState(item)} onPointerMove={view === "grid" ? tilt : undefined} onPointerLeave={settle}>
               <span className="stuffFrame">
                 {item.image
                   ? <img src={item.image} width={720} height={450} alt="" loading="lazy" decoding="async" />
@@ -121,7 +147,8 @@ export function StuffsList() {
                 </a>
                 <span className="stuffCategory">{item.category}</span>
                 <span className="stuffDescription">{item.description}</span>
-                {item.code && <CopyCode code={item.code} />}
+                <OfferMarks item={item} />
+                {item.code && <CopyCode code={item.code} disabled={offerState(item) === "expired"} />}
                 {item.note && <small className="stuffNote">{item.note}</small>}
                 <span className="stuffGo" aria-hidden="true">
                   {item.kind === "free" ? "Get it" : "See the deal"}

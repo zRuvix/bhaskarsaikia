@@ -13,6 +13,12 @@ export type StuffItem = {
   code?: string;
   /** Small print under the description, e.g. limits or renewal price. */
   note?: string;
+  /** "working" once you've confirmed it, "expired" when it stops. Leave out if unchecked. */
+  status?: "working" | "expired";
+  /** When you last confirmed it works, as YYYY-MM-DD. */
+  checked?: string;
+  /** When the offer ends, as YYYY-MM-DD. Past dates count as expired. */
+  expires?: string;
 };
 
 const listenUrl = "https://listen.lat";
@@ -148,7 +154,9 @@ export const siteConfig = {
         cover: ".cv",
         description: "Register a .cv domain on ola.cv and enter the code at checkout to get the first year free.",
         code: "HAXIN26",
-        note: "Names of 7+ characters only. Renews at $10/year. Codes can stop working anytime.",
+        note: "Names of 7+ characters only. Renews at $10/year.",
+        status: "working",
+        checked: "2026-12-10",
       },
     ] as StuffItem[],
   },

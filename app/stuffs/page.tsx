@@ -8,10 +8,28 @@ import { ThemeToggle } from "../../components/theme-toggle";
 
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
 
+const title = `Stuffs — ${siteConfig.myInfo.name}`;
+const description = `${siteConfig.stuffs.intro} Free tools, domains and deals picked by ${siteConfig.myInfo.name}.`;
+
 export const metadata: Metadata = {
-  title: `Stuffs — ${siteConfig.myInfo.name}`,
-  description: siteConfig.stuffs.intro,
+  title,
+  description,
+  keywords: ["free stuff", "deals", "offers", "promo codes", "free domains", "developer tools"],
   alternates: { canonical: "/stuffs" },
+  openGraph: {
+    type: "website",
+    url: "/stuffs",
+    siteName: siteConfig.myInfo.name,
+    title,
+    description,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    creator: `@${siteConfig.socials.x}`,
+  },
 };
 
 export default function Stuffs() {

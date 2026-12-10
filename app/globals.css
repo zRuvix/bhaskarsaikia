@@ -1074,6 +1074,31 @@ button.stuffCode {
 }
 .stuffCode:active { transform: scale(.97); transition-duration: 65ms; }
 .stuffCode:focus-visible { outline-offset: 2px; border-radius: var(--control-radius); }
+.stuffMarks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 10px;
+  color: var(--icon-muted);
+  font: 12px "Istok Web", sans-serif;
+}
+.stuffMarks > * + *::before { content: "·"; margin-right: 10px; color: var(--line); }
+.stuffMark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 12px var(--display);
+}
+.stuffMark[data-state="working"] { color: #4ade80; }
+:root[data-theme="light"] .stuffMark[data-state="working"] { color: #15803d; }
+.stuffMark[data-state="expired"] { color: #f87171; }
+:root[data-theme="light"] .stuffMark[data-state="expired"] { color: #b91c1c; }
+.stuffCard[data-state="expired"] .stuffFrame { opacity: .45; filter: grayscale(1); }
+.stuffCard[data-state="expired"] :is(.stuffTitle, .stuffDescription) { opacity: .6; }
+.stuffCode:disabled { cursor: not-allowed; }
+.stuffCode:disabled code { text-decoration: line-through; opacity: .55; }
+.stuffCode:disabled span { background: var(--line); color: var(--muted); }
 .stuffNote { margin-top: 8px; color: var(--icon-muted); font: 12px/1.45 "Istok Web", sans-serif; }
 .stuffsEmpty { padding: 18px 0; color: var(--muted); font: 500 18px var(--display); letter-spacing: -.01em; }
 
