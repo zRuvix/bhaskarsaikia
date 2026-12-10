@@ -35,7 +35,7 @@ export function VisitorCount() {
 
   if (count === null) return null;
   return <span className="visitorCount" data-reveal="rise" title="Unique browsers">
-    <UserGroup {...siteConfig.icons} size={16} aria-hidden="true" />
+    <UserGroup {...siteConfig.icons} size={16} trigger="none" aria-hidden="true" />
     {count.toLocaleString("en")}<span className="visitorLabel"> visitors</span>
   </span>;
 }

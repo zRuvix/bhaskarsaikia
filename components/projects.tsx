@@ -2,8 +2,7 @@
 import { siteConfig } from "../config";
 
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { Grid, List } from "kubai-icons-react";
-import { IconButton } from "./icon-button";
+import { ChevronDownIcon, GridIcon, ListIcon } from "./animated-icons";
 import { transitionView } from "./transition-view";
 
 const arrowStrokes = [
@@ -76,8 +75,12 @@ export function Projects() {
         <div className="sectionHeading">
           <h2 id="projects" data-reveal="ink">{siteConfig.projectSection.heading}</h2>
           <div role="group" aria-label="Project layout" data-reveal="rise">
-            <IconButton icon={List} aria-label="List view" aria-pressed={view === "list"} onClick={() => changeView("list")} />
-            <IconButton icon={Grid} aria-label="Grid view" aria-pressed={view === "grid"} onClick={() => changeView("grid")} />
+            <button type="button" data-ai-trigger="" aria-label="List view" aria-pressed={view === "list"} onClick={() => changeView("list")}>
+              <ListIcon size={20} />
+            </button>
+            <button type="button" data-ai-trigger="" aria-label="Grid view" aria-pressed={view === "grid"} onClick={() => changeView("grid")}>
+              <GridIcon size={20} />
+            </button>
           </div>
         </div>
         <div ref={list} id="project-list" className={view === "grid" ? "projects grid" : "projects"}>
@@ -106,13 +109,10 @@ export function Projects() {
           ))}
         </div>
         {hidden > 0 && (
-          <button type="button" className="projectsMore" aria-expanded={expanded} aria-controls="project-list"
+          <button type="button" className="projectsMore" data-ai-trigger="" aria-expanded={expanded} aria-controls="project-list"
             onClick={toggle} disabled={busy} data-reveal="rise">
             <span>{expanded ? "Show less" : `Show all ${projects.length}`}</span>
-            <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.6"
-              strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M3 4.5 6 7.5 9 4.5" />
-            </svg>
+            <ChevronDownIcon size={12} />
           </button>
         )}
       </section>

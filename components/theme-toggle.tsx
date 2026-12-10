@@ -1,15 +1,14 @@
 "use client";
 import { siteConfig } from "../config";
 
-import { Monitor, Moon, Sun } from "kubai-icons-react";
+import { MonitorIcon, MoonIcon, SunIcon } from "./animated-icons";
 import { useEffect, useState, type MouseEvent } from "react";
-import { IconButton } from "./icon-button";
 import { transitionView } from "./transition-view";
 
 type Mode = "system" | "light" | "dark";
 
 const order: Mode[] = ["system", "light", "dark"];
-const icons = { system: Monitor, light: Sun, dark: Moon };
+const icons = { system: MonitorIcon, light: SunIcon, dark: MoonIcon };
 const lightQuery = "(prefers-color-scheme: light)";
 
 function resolve(mode: Mode) {
@@ -60,7 +59,12 @@ export function ThemeToggle() {
   }
 
   const upcoming = order[(order.indexOf(mode) + 1) % order.length];
-  return <IconButton data-reveal="pop" icon={icons[mode]} onClick={cycle}
-    title={`Theme: ${mode}`}
-    aria-label={`Theme: ${mode}. Switch to ${upcoming} theme`} />;
+  const Icon = icons[mode];
+  return (
+    <button type="button" data-reveal="pop" data-ai-trigger="" onClick={cycle}
+      title={`Theme: ${mode}`}
+      aria-label={`Theme: ${mode}. Switch to ${upcoming} theme`}>
+      <Icon size={siteConfig.icons.size} />
+    </button>
+  );
 }

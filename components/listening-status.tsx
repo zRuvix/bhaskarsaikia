@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUpRight, Headphones, Pause } from "kubai-icons-react";
+import { Headphones, Pause } from "kubai-icons-react";
+import { ArrowUpRightIcon } from "./animated-icons";
 import { useEffect, useState } from "react";
 import { siteConfig } from "../config";
 
@@ -54,11 +55,11 @@ function TrackCard({ track, avatar }: { track: Track; avatar: string | null }) {
         <div className="trackStatus">
           {track.playing ? (
             <span className="playbackMeter" aria-hidden="true"><i /><i /><i /></span>
-          ) : <Pause {...siteConfig.icons} size={16} />}
+          ) : <Pause {...siteConfig.icons} size={16} trigger="none" />}
           <span>{track.playing ? "Playing" : "Paused"} on listen.lat{track.inRoom && " · In a room"}</span>
         </div>
-        <h3>{track.spotifyUrl ? <a href={track.spotifyUrl} target="_blank" rel="noreferrer" data-kubai-trigger="">
-          {track.title}<ArrowUpRight {...siteConfig.icons} size={14} trigger="parent" />
+        <h3>{track.spotifyUrl ? <a href={track.spotifyUrl} target="_blank" rel="noreferrer" data-ai-trigger="">
+          {track.title}<ArrowUpRightIcon size={13} />
         </a> : track.title}</h3>
         <p className="trackArtist">{track.artist}</p>
         {track.duration > 0 && <div className="trackTimeline">
@@ -153,7 +154,7 @@ export function ListeningStatus() {
       {track ? <TrackCard track={track} avatar={avatar} /> : (
         <div className="listeningCard" data-reveal="rise">
           <ListeningPhoto avatar={avatar} />
-          <p className="trackStatus"><Headphones {...siteConfig.icons} size={16} />Online on listen.lat</p>
+          <p className="trackStatus"><Headphones {...siteConfig.icons} size={16} trigger="none" />Online on listen.lat</p>
         </div>
       )}
     </section>

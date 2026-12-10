@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { siteConfig } from "../config";
 import { DiscordLogo } from "./brand-icons";
+import { DiscordInkIcon } from "./animated-icons";
 
 type Status = "online" | "idle" | "dnd" | "offline";
 
@@ -147,8 +148,8 @@ export function DiscordPresence() {
     <section aria-labelledby="discord">
       <div className="sectionHeading">
         <h2 id="discord" data-reveal="ink">{siteConfig.discord.heading}</h2>
-        {join && <a className="discordJoin" href={join} target="_blank" rel="noreferrer" data-reveal="rise">
-          <DiscordLogo size={15} /> Join server
+        {join && <a className="discordJoin" data-ai-trigger="" href={join} target="_blank" rel="noreferrer" data-reveal="rise">
+          <DiscordInkIcon size={15} /> Join server
         </a>}
       </div>
       <div className="discordCard" data-reveal="rise">

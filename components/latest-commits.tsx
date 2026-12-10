@@ -88,7 +88,7 @@ export async function LatestCommits() {
                 </span>
                 <span className="commitMeta">
                   <span className="commitRepo">
-                    {commit.private && <Lock {...siteConfig.icons} size={12} aria-hidden="true" />}
+                    {commit.private && <Lock {...siteConfig.icons} size={12} trigger="none" aria-hidden="true" />}
                     {commit.repo}
                     {commit.private && <span className="visitorLabel"> (private)</span>}
                   </span>
