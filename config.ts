@@ -116,6 +116,62 @@ export const siteConfig = {
     initialCount: 4,
   },
 
+  stuffs: {
+    heading: "stuffs.",
+    intro: "Free things, deals and offers I actually use or think are worth grabbing.",
+    // kind: "free" for things that cost nothing, "offer" for discounts or limited deals.
+    items: [
+      {
+        id: "github-student",
+        title: "GitHub Student Developer Pack",
+        url: "https://education.github.com/pack",
+        kind: "free",
+        category: "Developer tools",
+        description: "Copilot, domains, cloud credits and dozens of paid tools at no cost while you're a student.",
+      },
+      {
+        id: "jetbrains-education",
+        title: "JetBrains for students",
+        url: "https://www.jetbrains.com/academy/student-pack/",
+        kind: "free",
+        category: "Developer tools",
+        description: "Every JetBrains IDE, free for a year at a time with a school email.",
+      },
+      {
+        id: "figma-education",
+        title: "Figma for Education",
+        url: "https://www.figma.com/education/",
+        kind: "free",
+        category: "Design",
+        description: "Professional plan features for students and educators.",
+      },
+      {
+        id: "cloudflare-free",
+        title: "Cloudflare free plan",
+        url: "https://www.cloudflare.com/plans/free/",
+        kind: "free",
+        category: "Hosting",
+        description: "DNS, CDN, SSL and Pages hosting for personal sites without paying anything.",
+      },
+      {
+        id: "vercel-hobby",
+        title: "Vercel Hobby",
+        url: "https://vercel.com/pricing",
+        kind: "free",
+        category: "Hosting",
+        description: "Deploy Next.js and other frontends from a Git repo with previews on every push.",
+      },
+      {
+        id: "imaginry",
+        title: "Imaginry",
+        url: "https://imaginry.tech",
+        kind: "offer",
+        category: "My stuff",
+        description: "Make abstract shader backgrounds and export them as images, loops or embeds.",
+      },
+    ],
+  },
+
   site: {
     language: "en",
     titleSuffix: "Design & development",

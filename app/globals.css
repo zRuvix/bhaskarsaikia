@@ -901,3 +901,53 @@ html::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .stylePickerTrigger svg, .stylePicker .stylePickerTrigger { transition: none; }
 }
+
+/* Stuffs page */
+.stuffsHeader { justify-content: space-between; margin-right: -12px; }
+.stuffsBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font: 14px "Istok Web", sans-serif;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: color 160ms ease-out;
+}
+.stuffsBack:is(:hover, :focus-visible) { color: var(--text); }
+.stuffsBack:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.stuffsBack svg { transition: transform 180ms var(--ui-ease); }
+.stuffsBack:hover svg { transform: translateX(-2px); }
+.stuffsHeader + .bio { margin-top: 24px; color: var(--muted); }
+.stuffsFilters { gap: 4px; }
+.stuffsFilters button {
+  width: auto;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--control-radius);
+  color: var(--muted);
+  font: 13px "Istok Web", sans-serif;
+  transition: color 160ms ease-out, background-color 160ms ease-out, transform 160ms var(--ui-ease);
+}
+.stuffsFilters button:hover { color: var(--text); }
+.stuffsFilters button[aria-pressed="true"] { color: var(--text); background: color-mix(in srgb, var(--line) 70%, transparent); }
+.stuffsFilters button:active { transform: scale(.96); transition-duration: 65ms; }
+.stuffsFilters button:focus-visible { outline-offset: 0; border-radius: var(--control-radius); }
+@supports (corner-shape: squircle) {
+  .stuffsFilters button { corner-shape: squircle; border-radius: 14px; }
+}
+.stuffs .projectLink svg { color: var(--icon-muted); transition: transform 180ms var(--ui-ease), color 160ms ease-out; }
+.stuffs .projectLink:is(:hover, :focus-visible) svg { color: var(--text); transform: translate(1px, -1px); }
+.stuffMeta { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.stuffKind {
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 11.5px;
+}
+.stuffKind[data-kind="offer"] { border-style: dashed; }
+.stuffsEmpty { padding: 18px 0; color: var(--muted); }
+@media (max-width: 450px) {
+  .stuffs .projectHeading { flex-direction: column; align-items: flex-start; gap: 2px; }
+}
