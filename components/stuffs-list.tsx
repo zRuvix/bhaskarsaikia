@@ -1,7 +1,7 @@
 "use client";
 import { siteConfig, type StuffItem } from "../config";
 
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Grid, List } from "kubai-icons-react";
 import { IconButton } from "./icon-button";
 import { transitionView } from "./transition-view";
@@ -15,22 +15,6 @@ const filters = [
 
 type Filter = (typeof filters)[number]["id"];
 type View = "grid" | "list";
-
-const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover)").matches;
-
-/** Tilt a grid card toward the pointer. */
-function tilt(event: PointerEvent<HTMLElement>) {
-  if (calm()) return;
-  const card = event.currentTarget;
-  const box = card.getBoundingClientRect();
-  card.style.setProperty("--rx", `${(.5 - (event.clientY - box.top) / box.height) * 6}deg`);
-  card.style.setProperty("--ry", `${((event.clientX - box.left) / box.width - .5) * 8}deg`);
-}
-
-function settle(event: PointerEvent<HTMLElement>) {
-  event.currentTarget.style.removeProperty("--rx");
-  event.currentTarget.style.removeProperty("--ry");
-}
 
 const day = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const formatDay = (value: string) => day.format(new Date(`${value}T00:00:00Z`));
@@ -133,7 +117,7 @@ export function StuffsList() {
       <ul className="stuffsGrid" data-view={view}>
         {shown.map(item => (
           <li key={item.id} data-reveal="rise" style={{ "--stuff-transition": `stuff-${item.id}` } as CSSProperties}>
-            <div className="stuffCard" data-state={offerState(item)} onPointerMove={view === "grid" ? tilt : undefined} onPointerLeave={settle}>
+            <div className="stuffCard" data-state={offerState(item)}>
               <span className="stuffFrame">
                 {item.image
                   ? <img src={item.image} width={720} height={450} alt="" loading="lazy" decoding="async" />
