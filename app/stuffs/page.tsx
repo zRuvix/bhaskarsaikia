@@ -4,6 +4,7 @@ import { siteConfig } from "../../config";
 import { PageReveal } from "../../components/page-reveal";
 import { StuffsList } from "../../components/stuffs-list";
 import { StuffsBackdrop } from "../../components/stuffs-backdrop";
+import ArrowLeft from "reicon-react/icons/ArrowLeft";
 import { ThemeToggle } from "../../components/theme-toggle";
 
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
@@ -41,10 +42,7 @@ export default function Stuffs() {
       <main className="stuffsMain">
         <header className="stuffsHeader">
           <a className="stuffsBack" href="/" data-reveal="rise">
-            <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.6"
-              strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M7.5 3 4.5 6l3 3" />
-            </svg>
+            <ArrowLeft weight="Filled" size={16} aria-hidden="true" />
             {siteConfig.myInfo.name}
           </a>
           <ThemeToggle />

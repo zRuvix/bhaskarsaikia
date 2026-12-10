@@ -2,8 +2,16 @@
 import { siteConfig, type StuffItem } from "../config";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Grid, List } from "kubai-icons-react";
-import { IconButton } from "./icon-button";
+import ArrowUpRightCircle from "reicon-react/icons/ArrowUpRightCircle";
+import Category from "reicon-react/icons/Category";
+import Clock from "reicon-react/icons/Clock";
+import Copy from "reicon-react/icons/Copy";
+import CopySuccess from "reicon-react/icons/CopySuccess";
+import Gift from "reicon-react/icons/Gift";
+import RowVertical from "reicon-react/icons/RowVertical";
+import TicketDiscount from "reicon-react/icons/TicketDiscount";
+import TicketExpired from "reicon-react/icons/TicketExpired";
+import Verify from "reicon-react/icons/Verify";
 import { transitionView } from "./transition-view";
 
 const { items } = siteConfig.stuffs;
@@ -30,13 +38,18 @@ function OfferMarks({ item }: { item: StuffItem }) {
   const state = offerState(item);
   const marks = [
     state === "working" && <span key="state" className="stuffMark" data-state="working">
-      <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.8"
-        strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 6.3 5 8.6 9.5 3.6" /></svg>
+      <Verify weight="Filled" size={14} aria-hidden="true" />
       Working
     </span>,
-    state === "expired" && <span key="state" className="stuffMark" data-state="expired">Expired</span>,
+    state === "expired" && <span key="state" className="stuffMark" data-state="expired">
+      <TicketExpired weight="Filled" size={14} aria-hidden="true" />
+      Expired
+    </span>,
     item.checked && state !== "expired" && <span key="checked">Checked {formatDay(item.checked)}</span>,
-    item.expires && state !== "expired" && <span key="ends">Ends {formatDay(item.expires)}</span>,
+    item.expires && state !== "expired" && <span key="ends" className="stuffMarkIcon">
+      <Clock weight="Filled" size={13} aria-hidden="true" />
+      Ends {formatDay(item.expires)}
+    </span>,
   ].filter(Boolean);
   return marks.length ? <span className="stuffMarks">{marks}</span> : null;
 }
@@ -70,7 +83,10 @@ function CopyCode({ code, disabled }: { code: string; disabled?: boolean }) {
     <button type="button" className="stuffCode" onClick={copy} disabled={disabled}
       aria-label={disabled ? `Code ${code}, expired` : `Copy code ${code}`}>
       <code>{code}</code>
-      <span aria-live="polite">{disabled ? "Expired" : copied ? "Copied" : "Copy"}</span>
+      <span aria-live="polite">
+        {copied ? <CopySuccess weight="Filled" size={14} aria-hidden="true" /> : <Copy weight="Filled" size={14} aria-hidden="true" />}
+        {disabled ? "Expired" : copied ? "Copied" : "Copy"}
+      </span>
     </button>
   );
 }
@@ -109,8 +125,12 @@ export function StuffsList() {
           ))}
         </div>
         <div role="group" aria-label="Layout">
-          <IconButton icon={Grid} aria-label="Grid view" aria-pressed={view === "grid"} onClick={() => changeView("grid")} />
-          <IconButton icon={List} aria-label="List view" aria-pressed={view === "list"} onClick={() => changeView("list")} />
+          <button type="button" aria-label="Grid view" aria-pressed={view === "grid"} onClick={() => changeView("grid")}>
+            <Category weight="Filled" size={20} aria-hidden="true" />
+          </button>
+          <button type="button" aria-label="List view" aria-pressed={view === "list"} onClick={() => changeView("list")}>
+            <RowVertical weight="Filled" size={20} aria-hidden="true" />
+          </button>
         </div>
       </div>
 
@@ -122,7 +142,12 @@ export function StuffsList() {
                 {item.image
                   ? <img src={item.image} width={720} height={450} alt="" loading="lazy" decoding="async" />
                   : <span className="stuffCover" aria-hidden="true">{item.cover ?? item.title}</span>}
-                <span className="stuffKind" data-kind={item.kind}>{item.kind === "free" ? "Free" : "Offer"}</span>
+                <span className="stuffKind" data-kind={item.kind}>
+                  {item.kind === "free"
+                    ? <Gift weight="Filled" size={13} aria-hidden="true" />
+                    : <TicketDiscount weight="Filled" size={13} aria-hidden="true" />}
+                  {item.kind === "free" ? "Free" : "Offer"}
+                </span>
               </span>
               <span className="stuffBody">
                 <a className="stuffTitle" href={item.url} target="_blank" rel="noreferrer">
@@ -136,10 +161,7 @@ export function StuffsList() {
                 {item.note && <small className="stuffNote">{item.note}</small>}
                 <span className="stuffGo" aria-hidden="true">
                   {item.kind === "free" ? "Get it" : "See the deal"}
-                  <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.6"
-                    strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4 8 8 4M4.5 4H8v3.5" />
-                  </svg>
+                  <ArrowUpRightCircle weight="Filled" size={16} />
                 </span>
               </span>
             </div>

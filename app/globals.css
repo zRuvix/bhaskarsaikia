@@ -1098,6 +1098,10 @@ button.stuffCode {
 .stuffCode:disabled { cursor: not-allowed; }
 .stuffCode:disabled code { text-decoration: line-through; opacity: .55; }
 .stuffCode:disabled span { background: var(--line); color: var(--muted); }
+.stuffKind { display: inline-flex; align-items: center; gap: 5px; }
+.stuffCode span { display: inline-flex; align-items: center; gap: 5px; }
+.stuffMarkIcon { display: inline-flex; align-items: center; gap: 4px; }
+.stuffsToolbar [role="group"] button svg { filter: none; }
 .stuffNote { margin-top: 8px; color: var(--icon-muted); font: 12px/1.45 "Istok Web", sans-serif; }
 .stuffsEmpty { padding: 18px 0; color: var(--muted); font: 500 18px var(--display); letter-spacing: -.01em; }
 
