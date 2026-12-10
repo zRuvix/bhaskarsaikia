@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { siteConfig } from "../../config";
 import { PageReveal } from "../../components/page-reveal";
 import { StuffsList } from "../../components/stuffs-list";
+import { StuffsBackdrop } from "../../components/stuffs-backdrop";
 import { ThemeToggle } from "../../components/theme-toggle";
-import { StylePicker } from "../../components/style-picker";
 
 export const metadata: Metadata = {
   title: `Stuffs — ${siteConfig.myInfo.name}`,
@@ -12,10 +12,12 @@ export const metadata: Metadata = {
 };
 
 export default function Stuffs() {
+  const { items, heading, intro } = siteConfig.stuffs;
+  const free = items.filter(item => item.kind === "free").length;
   return (
     <PageReveal>
-      <main>
-        <StylePicker />
+      <StuffsBackdrop />
+      <main className="stuffsMain">
         <header className="stuffsHeader">
           <a className="stuffsBack" href="/" data-reveal="rise">
             <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.6"
@@ -26,8 +28,21 @@ export default function Stuffs() {
           </a>
           <ThemeToggle />
         </header>
-        <p className="bio" data-reveal="rise">{siteConfig.stuffs.intro}</p>
+
+        <div className="stuffsHero">
+          <h1 data-reveal="ink">{heading}</h1>
+          <p data-reveal="rise">{intro}</p>
+          <p className="stuffsTally" data-reveal="rise">
+            <span>{items.length} things</span>
+            <span>{free} free</span>
+          </p>
+        </div>
+
         <StuffsList />
+
+        <footer className="stuffsFooter" data-reveal="rise">
+          <a href="/">← back to {siteConfig.myInfo.name}</a>
+        </footer>
       </main>
     </PageReveal>
   );
