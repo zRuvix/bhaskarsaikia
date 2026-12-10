@@ -104,6 +104,25 @@ h1 { font-size: 26px; line-height: 1.2; letter-spacing: -.04em; }
   .profileAvatar { corner-shape: squircle; border-radius: 20px; }
 }
 .bio { margin-top: 16px; max-width: 54ch; }
+.stuffsLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 6px 12px 6px 10px;
+  border-radius: var(--control-radius);
+  background: color-mix(in srgb, var(--line) 60%, transparent);
+  color: var(--text);
+  font: 13px "Istok Web", sans-serif;
+  text-decoration: none;
+  transition: background-color 160ms ease-out;
+}
+.stuffsLink svg:first-child { color: #f3b36b; }
+.stuffsLink svg:last-child { color: var(--icon-muted); transition: transform 180ms var(--ui-ease); }
+.stuffsLink:hover { background: var(--line); }
+.stuffsLink:hover svg:last-child { transform: translateX(2px); }
+.stuffsLink:active { transform: scale(.97); }
+.stuffsLink:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .listeningCard {
   margin-top: 16px;
   display: flex;

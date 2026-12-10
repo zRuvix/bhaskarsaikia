@@ -3,6 +3,8 @@ import { siteConfig } from "../config";
 import { ProfileMark } from "./preloader";
 import { ThemeToggle } from "./theme-toggle";
 import { GithubLogo, XLogo } from "./brand-icons";
+import Gift from "reicon-react/icons/Gift";
+import ArrowRight from "reicon-react/icons/ArrowRight";
 
 export function Profile() {
   return (
@@ -36,6 +38,12 @@ export function Profile() {
           </Fragment>
         ))}
       </p>
+
+      <a className="stuffsLink" href="/stuffs" data-reveal="rise">
+        <Gift weight="Filled" size={16} aria-hidden="true" />
+        Free stuff &amp; deals
+        <ArrowRight weight="Filled" size={14} aria-hidden="true" />
+      </a>
     </>
   );
 }
