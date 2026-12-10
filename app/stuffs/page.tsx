@@ -35,10 +35,12 @@ export default function Stuffs() {
         <div className="stuffsHero">
           <h1 data-reveal="ink">{heading}</h1>
           <p data-reveal="rise">{intro}</p>
-          <p className="stuffsTally" data-reveal="rise">
-            <span>{items.length} things</span>
-            <span>{free} free</span>
-          </p>
+          {items.length > 0 && (
+            <p className="stuffsTally" data-reveal="rise">
+              <span>{items.length} {items.length === 1 ? "thing" : "things"}</span>
+              <span>{free} free</span>
+            </p>
+          )}
         </div>
 
         <StuffsList />

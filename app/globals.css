@@ -938,7 +938,8 @@ main.stuffsMain { position: relative; z-index: 1; max-width: 1040px; padding-bot
 .stuffsHero .stuffsTally { display: flex; gap: 10px; margin-top: 14px; font: 13px "Istok Web", sans-serif; }
 .stuffsTally span + span::before { content: "·"; margin-right: 10px; }
 
-.stuffsFilters { gap: 4px; margin-bottom: 20px; }
+.stuffsToolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; margin-right: -12px; }
+.stuffsFilters { gap: 4px; }
 .stuffsFilters button {
   display: inline-flex;
   gap: 6px;
@@ -965,7 +966,6 @@ main.stuffsMain { position: relative; z-index: 1; max-width: 1040px; padding-bot
   padding: 0;
   list-style: none;
 }
-.stuffsGrid li[data-featured] { grid-column: 1 / -1; }
 .stuffCard {
   --radius: 18px;
   display: grid;
@@ -1012,13 +1012,6 @@ main.stuffsMain { position: relative; z-index: 1; max-width: 1040px; padding-bot
 }
 .stuffKind[data-kind="offer"] { background: #f3b36b; color: #1a1206; }
 .stuffBody { position: relative; display: grid; align-content: start; gap: 2px; padding: 14px 8px 6px; }
-.stuffIndex {
-  position: absolute;
-  top: 12px;
-  right: 8px;
-  color: var(--icon-muted);
-  font: 12px ui-monospace, "SFMono-Regular", Consolas, monospace;
-}
 .stuffTitle { display: inline-flex; align-items: center; gap: 8px; font: 700 20px/1.2 var(--display); letter-spacing: -.03em; }
 .stuffTitle img { width: 22px; height: 22px; object-fit: contain; filter: grayscale(1); transition: filter 200ms ease-out; }
 .stuffCard:hover .stuffTitle img { filter: none; }
@@ -1035,22 +1028,22 @@ main.stuffsMain { position: relative; z-index: 1; max-width: 1040px; padding-bot
 .stuffGo svg { transition: transform 220ms var(--ui-ease); }
 .stuffCard:hover .stuffGo svg { transform: translate(2px, -2px); }
 
-/* The first thing gets the wide spot: image left, text right. */
-@media (min-width: 760px) {
-  li[data-featured] .stuffCard { grid-template-columns: 1.45fr 1fr; gap: 8px; }
-  li[data-featured] .stuffBody { align-content: center; padding: 24px 26px; }
-  li[data-featured] .stuffIndex { top: 24px; right: 22px; }
-  li[data-featured] .stuffTitle { font-size: 30px; }
-  li[data-featured] .stuffTitle img { width: 28px; height: 28px; }
-  li[data-featured] .stuffDescription { font-size: 16px; max-width: 34ch; }
-  li[data-featured] .stuffGo { margin-top: 20px; }
-  li[data-featured] .stuffCard { transform: perspective(1400px) rotateX(calc(var(--rx, 0deg) / 2)) rotateY(calc(var(--ry, 0deg) / 2)); }
-}
 @supports (corner-shape: squircle) {
   .stuffCard { corner-shape: squircle; --radius: 30px; }
   .stuffFrame { corner-shape: squircle; }
 }
-.stuffsEmpty { padding: 18px 0; color: var(--muted); }
+.stuffsEmpty { padding: 18px 0; color: var(--muted); font: 500 18px var(--display); letter-spacing: -.01em; }
+
+/* List view: thumbnail on the left, text on the right. */
+.stuffsGrid[data-view="list"] { grid-template-columns: 1fr; gap: 10px; }
+.stuffsGrid[data-view="list"] .stuffCard { grid-template-columns: 200px 1fr; gap: 6px; align-items: center; transform: none; }
+.stuffsGrid[data-view="list"] .stuffBody { padding: 6px 14px; }
+.stuffsGrid[data-view="list"] .stuffGo { margin-top: 8px; }
+@media (max-width: 560px) {
+  .stuffsGrid[data-view="list"] .stuffCard { grid-template-columns: 110px 1fr; }
+  .stuffsGrid[data-view="list"] .stuffDescription { display: none; }
+  .stuffsGrid[data-view="list"] .stuffKind { top: 6px; left: 6px; padding: 2px 7px; font-size: 10.5px; }
+}
 .stuffsFooter { margin-top: 56px; text-align: center; }
 @media (prefers-reduced-motion: no-preference) {
   [data-transition="layout"] .stuffsGrid li { view-transition-name: var(--stuff-transition); }

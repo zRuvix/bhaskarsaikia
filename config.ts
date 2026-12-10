@@ -1,3 +1,14 @@
+export type StuffItem = {
+  id: string;
+  title: string;
+  url: string;
+  kind: "free" | "offer";
+  category: string;
+  description: string;
+  image: string;
+  logo?: string;
+};
+
 const listenUrl = "https://listen.lat";
 
 export const siteConfig = {
@@ -118,71 +129,10 @@ export const siteConfig = {
 
   stuffs: {
     heading: "stuffs.",
-    intro: "Things I made that you can grab for free, plus the odd deal when there is one.",
-    // kind: "free" for things that cost nothing, "offer" for discounts or limited deals.
-    // image/logo point at files in public/.
-    items: [
-      {
-        id: "imaginry",
-        title: "Imaginry",
-        url: "https://imaginry.tech",
-        kind: "offer",
-        category: "Graphics tool",
-        image: "/previews/imaginry.webp",
-        logo: "/logos/imaginry.svg",
-        description: "Layer shaders into abstract backgrounds and export a still, a video loop or an embed.",
-      },
-      {
-        id: "listen",
-        title: "listen.lat",
-        url: listenUrl,
-        kind: "free",
-        category: "Music",
-        image: "/previews/listen.webp",
-        logo: "/logos/listen.svg",
-        description: "Search any song and play it free, or open a room and listen with friends.",
-      },
-      {
-        id: "motions",
-        title: "Motions.top",
-        url: "https://motions.top",
-        kind: "free",
-        category: "Design library",
-        image: "/previews/motions.webp",
-        logo: "/logos/motions.svg",
-        description: "Design styles to browse for inspiration or plug into your AI coding agent over MCP.",
-      },
-      {
-        id: "genkai",
-        title: "Genkai",
-        url: "https://github.com/zRuvix/genkai",
-        kind: "free",
-        category: "Open source",
-        image: "/previews/genkai.webp",
-        logo: "/logos/genkai.webp",
-        description: "Token usage, API cost estimates and plan limits for AI coding agents.",
-      },
-      {
-        id: "arcbar",
-        title: "ArcBar",
-        url: "https://github.com/zRuvix/ArcBar",
-        kind: "free",
-        category: "Open source",
-        image: "/previews/arcbar.webp",
-        logo: "/logos/arcbar.webp",
-        description: "A glass dock for Windows with your apps, system controls and widgets.",
-      },
-      {
-        id: "kommit",
-        title: "Kommit",
-        url: "https://github.com/zRuvix/Kommit",
-        kind: "free",
-        category: "Open source",
-        image: "/previews/kommit.webp",
-        logo: "/logos/kommit.webp",
-        description: "Turns a coding session's changes into grouped Git commits.",
-      },
-    ],
+    intro: "Free things and deals worth grabbing.",
+    // Add entries here. kind: "free" costs nothing, "offer" is a discount or limited deal.
+    // image is a 16:10 picture and logo a small square icon, both from public/ or a full URL.
+    items: [] as StuffItem[],
   },
 
   site: {
