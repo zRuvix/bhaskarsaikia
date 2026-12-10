@@ -15,7 +15,7 @@ type Filter = (typeof filters)[number]["id"];
 
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover)").matches;
 
-/** Tilt the card toward the pointer and move its glare with it. */
+/** Tilt the card toward the pointer. */
 function tilt(event: PointerEvent<HTMLElement>) {
   if (calm()) return;
   const card = event.currentTarget;
@@ -24,13 +24,11 @@ function tilt(event: PointerEvent<HTMLElement>) {
   const y = (event.clientY - box.top) / box.height;
   card.style.setProperty("--rx", `${(.5 - y) * 6}deg`);
   card.style.setProperty("--ry", `${(x - .5) * 8}deg`);
-  card.style.setProperty("--gx", `${x * 100}%`);
-  card.style.setProperty("--gy", `${y * 100}%`);
 }
 
 function settle(event: PointerEvent<HTMLElement>) {
   const card = event.currentTarget;
-  for (const name of ["--rx", "--ry", "--gx", "--gy"]) card.style.removeProperty(name);
+  for (const name of ["--rx", "--ry"]) card.style.removeProperty(name);
 }
 
 export function StuffsList() {
@@ -61,7 +59,6 @@ export function StuffsList() {
               onPointerMove={tilt} onPointerLeave={settle}>
               <span className="stuffFrame">
                 <img src={item.image} width={720} height={450} alt="" loading={index < 3 ? "eager" : "lazy"} decoding="async" />
-                <span className="stuffGlare" aria-hidden="true" />
                 <span className="stuffKind" data-kind={item.kind}>{item.kind === "free" ? "Free" : "Offer"}</span>
               </span>
               <span className="stuffBody">

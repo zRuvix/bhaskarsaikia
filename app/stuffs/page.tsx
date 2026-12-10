@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { Bricolage_Grotesque } from "next/font/google";
 import { siteConfig } from "../../config";
 import { PageReveal } from "../../components/page-reveal";
 import { StuffsList } from "../../components/stuffs-list";
 import { StuffsBackdrop } from "../../components/stuffs-backdrop";
 import { ThemeToggle } from "../../components/theme-toggle";
+
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
 
 export const metadata: Metadata = {
   title: `Stuffs — ${siteConfig.myInfo.name}`,
@@ -15,7 +18,7 @@ export default function Stuffs() {
   const { items, heading, intro } = siteConfig.stuffs;
   const free = items.filter(item => item.kind === "free").length;
   return (
-    <PageReveal>
+    <PageReveal className={`stuffsPage ${bricolage.variable}`}>
       <StuffsBackdrop />
       <main className="stuffsMain">
         <header className="stuffsHeader">
