@@ -794,14 +794,6 @@ html::-webkit-scrollbar { display: none; }
 }
 .socialLinks a:is(:hover, :focus-visible) { color: var(--text); }
 .socialLinks .stuffsNavLink:is(:hover, :focus-visible) { color: #f3b36b; }
-@media (prefers-reduced-motion: no-preference) {
-  .socialLinks svg { transition: transform 180ms var(--ui-ease); }
-  .socialLinks a:focus-visible svg { transform: translateY(-2px); }
-  @media (hover: hover) {
-    .socialLinks a:hover svg { transform: translateY(-2px); }
-  }
-  .socialLinks a:active svg { transform: scale(.9); transition-duration: 70ms; }
-}
 .socialLinks a:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
 
 /* Discord presence */
@@ -930,8 +922,6 @@ main.stuffsMain { position: relative; z-index: 1; max-width: 1040px; padding-bot
 }
 :is(.stuffsBack, .stuffsFooter a):is(:hover, :focus-visible) { color: var(--text); }
 :is(.stuffsBack, .stuffsFooter a):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.stuffsBack svg { transition: transform 180ms var(--ui-ease); }
-.stuffsBack:hover svg { transform: translateX(-2px); }
 
 .stuffsHero { margin: clamp(32px, 7vw, 72px) 0 clamp(28px, 5vw, 48px); max-width: 560px; }
 .stuffsHero h1 { font: 800 clamp(64px, 11vw, 120px)/.9 var(--display); letter-spacing: -.055em; margin-left: -.03em; }
@@ -1030,8 +1020,6 @@ main.stuffsMain { position: relative; z-index: 1; max-width: 1040px; padding-bot
   color: var(--text);
   font: 13px "Istok Web", sans-serif;
 }
-.stuffGo svg { transition: transform 220ms var(--ui-ease); }
-.stuffCard:hover .stuffGo svg { transform: translate(2px, -2px); }
 
 @supports (corner-shape: squircle) {
   .stuffCard { corner-shape: squircle; --radius: 30px; }
@@ -1127,3 +1115,49 @@ button.stuffCode {
 @media (max-width: 450px) {
   .stuffsGrid { gap: 14px; }
 }
+
+/* Animated icons: parts move inside the icon; the icon itself never lifts or pops. */
+.ai { flex: none; overflow: hidden; }
+.ai * { transform-box: fill-box; }
+button:active svg.ai { transform: none; }
+.aiGiftLid { transform-origin: 0% 100%; }
+.aiGridMorph { transition: rx 320ms var(--ui-ease), ry 320ms var(--ui-ease); }
+.aiListTop, .aiListBottom, .aiCopyFront { transition: transform 360ms var(--ui-ease); }
+.aiInkBase { opacity: .35; }
+.aiInkSweep { transform-box: view-box; }
+.aiCopiedTick { stroke-dasharray: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .aiGiftLid { transition: transform 420ms cubic-bezier(.3, 1.4, .5, 1); }
+  [data-ai-trigger]:is(:hover, :focus-visible) .aiGiftLid { transform: translate(-.6px, -2.4px) rotate(-12deg); }
+
+  [data-ai-trigger]:is(:hover, :focus-visible) .aiBackArrow { animation: ai-back 560ms cubic-bezier(.6, 0, .3, 1); }
+  [data-ai-trigger]:is(:hover, :focus-visible, :focus-within) .aiGoArrow { animation: ai-go 560ms cubic-bezier(.6, 0, .3, 1); }
+
+  [data-ai-trigger=""]:is(:hover, :focus-visible) .aiCopyFront { transform: translate(-1.5px, -1.5px); }
+  .aiCopiedTick { animation: ai-tick 360ms cubic-bezier(.3, 0, .2, 1) both; }
+
+  [data-ai-trigger]:is(:hover, :focus-visible) .aiGridMorph { rx: 4.375px; ry: 4.375px; }
+
+  [data-ai-trigger]:is(:hover, :focus-visible) .aiListTop { transform: translateX(-5px); }
+  [data-ai-trigger]:is(:hover, :focus-visible) .aiListBottom { transform: translateX(5px); }
+
+  .aiInkSweep { transition: transform 0s; }
+  [data-ai-trigger]:is(:hover, :focus-visible) .aiInk-right .aiInkSweep { animation: ai-ink-right 520ms cubic-bezier(.5, 0, .2, 1); }
+  [data-ai-trigger]:is(:hover, :focus-visible) .aiInk-up .aiInkSweep { animation: ai-ink-up 520ms cubic-bezier(.5, 0, .2, 1); }
+}
+@keyframes ai-back {
+  0% { transform: translateX(0); }
+  45% { transform: translateX(-24px); }
+  45.01% { transform: translateX(24px); }
+  100% { transform: translateX(0); }
+}
+@keyframes ai-go {
+  0% { transform: translate(0, 0); }
+  45% { transform: translate(14px, -14px); }
+  45.01% { transform: translate(-14px, 14px); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes ai-tick { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ai-ink-right { from { transform: translateX(-24px); } to { transform: translateX(0); } }
+@keyframes ai-ink-up { from { transform: translateY(24px); } to { transform: translateY(0); } }

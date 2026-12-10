@@ -2,8 +2,7 @@ import { Fragment, type CSSProperties } from "react";
 import { siteConfig } from "../config";
 import { ProfileMark } from "./preloader";
 import { ThemeToggle } from "./theme-toggle";
-import { GithubLogo, XLogo } from "./brand-icons";
-import Gift from "reicon-react/icons/Gift";
+import { GiftIcon, GithubInkIcon, XInkIcon } from "./animated-icons";
 
 export function Profile() {
   return (
@@ -19,14 +18,14 @@ export function Profile() {
           <p data-reveal="rise">{siteConfig.myInfo.role}</p>
         </div>
         <nav className="socialLinks" aria-label="Links" data-reveal="rise">
-          <a className="stuffsNavLink" href="/stuffs" aria-label="Stuffs: free things and deals" title="Free stuff & deals">
-            <Gift weight="Filled" size={20} aria-hidden="true" />
+          <a className="stuffsNavLink" data-ai-trigger="" href="/stuffs" aria-label="Stuffs: free things and deals" title="Free stuff & deals">
+            <GiftIcon size={20} />
           </a>
-          <a href={`https://x.com/${siteConfig.socials.x}`} target="_blank" rel="noreferrer" aria-label={`X (@${siteConfig.socials.x})`} title={`@${siteConfig.socials.x} on X`}>
-            <XLogo />
+          <a data-ai-trigger="" href={`https://x.com/${siteConfig.socials.x}`} target="_blank" rel="noreferrer" aria-label={`X (@${siteConfig.socials.x})`} title={`@${siteConfig.socials.x} on X`}>
+            <XInkIcon />
           </a>
-          <a href={`https://github.com/${siteConfig.github.username}`} target="_blank" rel="noreferrer" aria-label={`GitHub (${siteConfig.github.username})`} title={`${siteConfig.github.username} on GitHub`}>
-            <GithubLogo />
+          <a data-ai-trigger="" href={`https://github.com/${siteConfig.github.username}`} target="_blank" rel="noreferrer" aria-label={`GitHub (${siteConfig.github.username})`} title={`${siteConfig.github.username} on GitHub`}>
+            <GithubInkIcon />
           </a>
         </nav>
         <ThemeToggle />

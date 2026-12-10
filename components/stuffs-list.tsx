@@ -2,17 +2,13 @@
 import { siteConfig, type StuffItem } from "../config";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import ArrowUpRightCircle from "reicon-react/icons/ArrowUpRightCircle";
-import Category from "reicon-react/icons/Category";
 import Clock from "reicon-react/icons/Clock";
-import Copy from "reicon-react/icons/Copy";
-import CopySuccess from "reicon-react/icons/CopySuccess";
 import Gift from "reicon-react/icons/Gift";
-import RowVertical from "reicon-react/icons/RowVertical";
 import TicketDiscount from "reicon-react/icons/TicketDiscount";
 import TicketExpired from "reicon-react/icons/TicketExpired";
 import Verify from "reicon-react/icons/Verify";
 import { transitionView } from "./transition-view";
+import { CopiedIcon, CopyIcon, GoArrowIcon, GridIcon, ListIcon } from "./animated-icons";
 
 const { items } = siteConfig.stuffs;
 const filters = [
@@ -80,11 +76,11 @@ function CopyCode({ code, disabled }: { code: string; disabled?: boolean }) {
   }
 
   return (
-    <button type="button" className="stuffCode" onClick={copy} disabled={disabled}
+    <button type="button" className="stuffCode" data-ai-trigger="" onClick={copy} disabled={disabled}
       aria-label={disabled ? `Code ${code}, expired` : `Copy code ${code}`}>
       <code>{code}</code>
       <span aria-live="polite">
-        {copied ? <CopySuccess weight="Filled" size={14} aria-hidden="true" /> : <Copy weight="Filled" size={14} aria-hidden="true" />}
+        {copied ? <CopiedIcon size={14} /> : <CopyIcon size={14} />}
         {disabled ? "Expired" : copied ? "Copied" : "Copy"}
       </span>
     </button>
@@ -125,11 +121,11 @@ export function StuffsList() {
           ))}
         </div>
         <div role="group" aria-label="Layout">
-          <button type="button" aria-label="Grid view" aria-pressed={view === "grid"} onClick={() => changeView("grid")}>
-            <Category weight="Filled" size={20} aria-hidden="true" />
+          <button type="button" data-ai-trigger="" aria-label="Grid view" aria-pressed={view === "grid"} onClick={() => changeView("grid")}>
+            <GridIcon size={20} />
           </button>
-          <button type="button" aria-label="List view" aria-pressed={view === "list"} onClick={() => changeView("list")}>
-            <RowVertical weight="Filled" size={20} aria-hidden="true" />
+          <button type="button" data-ai-trigger="" aria-label="List view" aria-pressed={view === "list"} onClick={() => changeView("list")}>
+            <ListIcon size={20} />
           </button>
         </div>
       </div>
@@ -137,7 +133,7 @@ export function StuffsList() {
       <ul className="stuffsGrid" data-view={view}>
         {shown.map(item => (
           <li key={item.id} data-reveal="rise" style={{ "--stuff-transition": `stuff-${item.id}` } as CSSProperties}>
-            <div className="stuffCard" data-state={offerState(item)}>
+            <div className="stuffCard" data-ai-trigger="card" data-state={offerState(item)}>
               <span className="stuffFrame">
                 {item.image
                   ? <img src={item.image} width={720} height={450} alt="" loading="lazy" decoding="async" />
@@ -161,7 +157,7 @@ export function StuffsList() {
                 {item.note && <small className="stuffNote">{item.note}</small>}
                 <span className="stuffGo" aria-hidden="true">
                   {item.kind === "free" ? "Get it" : "See the deal"}
-                  <ArrowUpRightCircle weight="Filled" size={16} />
+                  <GoArrowIcon size={16} />
                 </span>
               </span>
             </div>
