@@ -5,8 +5,14 @@ export type StuffItem = {
   kind: "free" | "offer";
   category: string;
   description: string;
-  image: string;
+  /** A 16:10 picture; without one the card shows `cover` as big type. */
+  image?: string;
+  cover?: string;
   logo?: string;
+  /** Promo code shown on the card with a copy button. */
+  code?: string;
+  /** Small print under the description, e.g. limits or renewal price. */
+  note?: string;
 };
 
 const listenUrl = "https://listen.lat";
@@ -132,7 +138,19 @@ export const siteConfig = {
     intro: "Free things and deals worth grabbing.",
     // Add entries here. kind: "free" costs nothing, "offer" is a discount or limited deal.
     // image is a 16:10 picture and logo a small square icon, both from public/ or a full URL.
-    items: [] as StuffItem[],
+    items: [
+      {
+        id: "ola-cv",
+        title: "Free .cv domain",
+        url: "https://ola.cv",
+        kind: "offer",
+        category: "Domains · ola.cv",
+        cover: ".cv",
+        description: "Register a .cv domain on ola.cv and enter the code at checkout to get the first year free.",
+        code: "HAXIN26",
+        note: "Names of 7+ characters only. Renews at $10/year. Codes can stop working anytime.",
+      },
+    ] as StuffItem[],
   },
 
   site: {

@@ -979,7 +979,12 @@ main.stuffsMain { position: relative; z-index: 1; max-width: 1040px; padding-bot
   transition: transform 500ms var(--ui-ease), background-color 200ms ease-out;
 }
 .stuffCard:hover { background: color-mix(in srgb, var(--text) 7%, var(--bg)); transition-duration: 120ms, 200ms; }
-.stuffCard:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+.stuffCard { position: relative; }
+.stuffCard:has(.stuffTitle:focus-visible) { outline: 2px solid var(--text); outline-offset: 4px; }
+/* The title link covers the whole card; the copy button sits above it. */
+.stuffTitle { color: inherit; text-decoration: none; outline: none; }
+.stuffTitle::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.stuffCode { position: relative; z-index: 1; }
 .stuffFrame {
   position: relative;
   display: block;
@@ -997,7 +1002,7 @@ main.stuffsMain { position: relative; z-index: 1; max-width: 1040px; padding-bot
   transform: scale(1.01);
   transition: filter 400ms ease-out, transform 700ms var(--ui-ease);
 }
-.stuffCard:is(:hover, :focus-visible) .stuffFrame img { filter: none; transform: scale(1.05); }
+.stuffCard:is(:hover, :focus-within) .stuffFrame img { filter: none; transform: scale(1.05); }
 .stuffKind {
   position: absolute;
   top: 10px;
@@ -1032,6 +1037,44 @@ main.stuffsMain { position: relative; z-index: 1; max-width: 1040px; padding-bot
   .stuffCard { corner-shape: squircle; --radius: 30px; }
   .stuffFrame { corner-shape: squircle; }
 }
+.stuffCover {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: color-mix(in srgb, var(--text) 8%, var(--bg));
+  color: var(--text);
+  font: 800 clamp(56px, 9vw, 88px)/1 var(--display);
+  letter-spacing: -.06em;
+  transition: transform 700ms var(--ui-ease);
+}
+.stuffCard:hover .stuffCover { transform: scale(1.05); }
+button.stuffCode {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: auto;
+  height: 38px;
+  margin-top: 12px;
+  padding: 0 6px 0 12px;
+  border-radius: var(--control-radius);
+  background: var(--bg);
+  color: var(--text);
+  justify-self: start;
+  transition: transform 160ms var(--ui-ease);
+}
+.stuffCode code { font: 600 14px ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .08em; }
+.stuffCode span {
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--bg);
+  font: 500 12px var(--display);
+}
+.stuffCode:active { transform: scale(.97); transition-duration: 65ms; }
+.stuffCode:focus-visible { outline-offset: 2px; border-radius: var(--control-radius); }
+.stuffNote { margin-top: 8px; color: var(--icon-muted); font: 12px/1.45 "Istok Web", sans-serif; }
 .stuffsEmpty { padding: 18px 0; color: var(--muted); font: 500 18px var(--display); letter-spacing: -.01em; }
 
 /* List view: thumbnail on the left, text on the right. */
@@ -1039,6 +1082,7 @@ main.stuffsMain { position: relative; z-index: 1; max-width: 1040px; padding-bot
 .stuffsGrid[data-view="list"] .stuffCard { grid-template-columns: 200px 1fr; gap: 6px; align-items: center; transform: none; }
 .stuffsGrid[data-view="list"] .stuffBody { padding: 6px 14px; }
 .stuffsGrid[data-view="list"] .stuffGo { margin-top: 8px; }
+.stuffsGrid[data-view="list"] .stuffCover { font-size: 44px; }
 @media (max-width: 560px) {
   .stuffsGrid[data-view="list"] .stuffCard { grid-template-columns: 110px 1fr; }
   .stuffsGrid[data-view="list"] .stuffDescription { display: none; }

@@ -1,7 +1,7 @@
 "use client";
 import { siteConfig } from "../config";
 
-import { useState, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Grid, List } from "kubai-icons-react";
 import { IconButton } from "./icon-button";
 import { transitionView } from "./transition-view";
@@ -30,6 +30,39 @@ function tilt(event: PointerEvent<HTMLElement>) {
 function settle(event: PointerEvent<HTMLElement>) {
   event.currentTarget.style.removeProperty("--rx");
   event.currentTarget.style.removeProperty("--ry");
+}
+
+function CopyCode({ code }: { code: string }) {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef(0);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(code);
+    } catch {
+      // Older browsers or a blocked clipboard: copy through a hidden field.
+      const field = document.createElement("textarea");
+      field.value = code;
+      field.setAttribute("readonly", "");
+      field.style.cssText = "position:fixed;opacity:0";
+      document.body.append(field);
+      field.select();
+      const ok = document.execCommand("copy");
+      field.remove();
+      if (!ok) return;
+    }
+    setCopied(true);
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), 1600);
+  }
+
+  return (
+    <button type="button" className="stuffCode" onClick={copy} aria-label={`Copy code ${code}`}>
+      <code>{code}</code>
+      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+    </button>
+  );
 }
 
 export function StuffsList() {
@@ -74,19 +107,22 @@ export function StuffsList() {
       <ul className="stuffsGrid" data-view={view}>
         {shown.map(item => (
           <li key={item.id} data-reveal="rise" style={{ "--stuff-transition": `stuff-${item.id}` } as CSSProperties}>
-            <a className="stuffCard" href={item.url} target="_blank" rel="noreferrer"
-              onPointerMove={view === "grid" ? tilt : undefined} onPointerLeave={settle}>
+            <div className="stuffCard" onPointerMove={view === "grid" ? tilt : undefined} onPointerLeave={settle}>
               <span className="stuffFrame">
-                <img src={item.image} width={720} height={450} alt="" loading="lazy" decoding="async" />
+                {item.image
+                  ? <img src={item.image} width={720} height={450} alt="" loading="lazy" decoding="async" />
+                  : <span className="stuffCover" aria-hidden="true">{item.cover ?? item.title}</span>}
                 <span className="stuffKind" data-kind={item.kind}>{item.kind === "free" ? "Free" : "Offer"}</span>
               </span>
               <span className="stuffBody">
-                <span className="stuffTitle">
+                <a className="stuffTitle" href={item.url} target="_blank" rel="noreferrer">
                   {item.logo && <img src={item.logo} width={22} height={22} alt="" />}
                   {item.title}
-                </span>
+                </a>
                 <span className="stuffCategory">{item.category}</span>
                 <span className="stuffDescription">{item.description}</span>
+                {item.code && <CopyCode code={item.code} />}
+                {item.note && <small className="stuffNote">{item.note}</small>}
                 <span className="stuffGo" aria-hidden="true">
                   {item.kind === "free" ? "Get it" : "See the deal"}
                   <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.6"
@@ -95,7 +131,7 @@ export function StuffsList() {
                   </svg>
                 </span>
               </span>
-            </a>
+            </div>
           </li>
         ))}
       </ul>
